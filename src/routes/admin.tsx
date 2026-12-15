@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { demoControls, presenceSource, usePilotState, type Enrollment } from "@/lib/presence";
 
-const TITLE = "Pilot Admin — Hrisoclub Presence";
+const TITLE = "Pilot Admin — MesaClub";
 const DESCRIPTION =
   "Mock roster for the presence pilot: consent, phone enrollment, page access and withdrawal. Sample data only.";
 

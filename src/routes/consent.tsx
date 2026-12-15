@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { BulletList, DemoBanner, PilotPage, Section } from "@/components/club/ui";
 
-const TITLE = "Consent — Hrisoclub Presence";
+const TITLE = "Consent — MesaClub";
 const DESCRIPTION =
   "Plain-language consent and withdrawal explanation for the opt-in club Wi-Fi presence pilot.";
 
@@ -55,7 +55,8 @@ function ConsentPage() {
             "No one is told when I arrive or when I leave. There are no alerts.",
             "No one can see where I am when I am not at the club. There is no map.",
             "Participants cannot see a history of my visits.",
-            "No cameras are used.",
+            "No cameras or camera footage are used, and nothing scans video to recognise people.",
+            "My club key fob is not checked against this page.",
             "My name here is not connected to my household, dues or membership records.",
             "Nothing is posted to Slack. Slack stays with the council only.",
             "Nothing is sold, shared outside the club, or sent to another company.",

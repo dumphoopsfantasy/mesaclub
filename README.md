@@ -1,4 +1,6 @@
-# Hrisoclub Presence (prototype)
+# MesaClub (prototype)
+
+*See who's inside before you head over.*
 
 Mobile-first prototype of an opt-in Wi-Fi presence pilot for the Cultural Center
 Hrisohorafiton "Alexander the Great" in Worcester, Massachusetts. A small group of older
@@ -12,11 +14,37 @@ right now.
 - Opt-in only, with written consent. Participants can withdraw and have phone and page access removed.
 - Automated through club Wi-Fi. No check-in button.
 - Current presence only. No arrival/departure alerts, and no history shown to participants.
-- No map, no location outside the club, no cameras.
+- No map, no location outside the club, no cameras, no camera footage and no AI camera scanning.
 - Slack remains council-only and separate.
 - Free software, no monthly subscription for the real pilot.
 - No real member data, authentication, analytics, tracking pixels, remote fonts or other
   external requests in this prototype.
+
+## Club input (Kosta Tekelis)
+
+- The club already has an always-on HP mini PC behind the TV relaying camera footage. It may
+  replace a Raspberry Pi as the local presence collector.
+- A designated guest/opt-in network, or a separate 5 GHz vs 2.4 GHz SSID on the existing
+  Wi-Fi, may be possible.
+- Alvis may draw up a mockup too.
+
+## Security boundaries
+
+- MesaClub must not use AI camera scanning or camera footage.
+- Key-fob cross-reference is not Phase 1.
+- If the HP mini PC is used, the presence collector is isolated from camera credentials and
+  admin access, runs with least privilege, makes outbound connections only and exposes no
+  inbound ports.
+- A separate small computer remains the cleaner security boundary if that isolation cannot be
+  verified.
+
+## Network caveats
+
+- Guest-network client isolation may block device discovery, so router/access-point API or
+  DHCP/client-list access may be needed.
+- A basement-only SSID/access point can define the designated area.
+- 5 GHz is more localized but may have weaker basement coverage; 2.4 GHz reaches farther and
+  may detect people upstairs or outside.
 
 ## Screens
 
@@ -50,10 +78,11 @@ computer, which maps them to pilot IDs before anything leaves the club.
 ## Next integration steps
 
 1. Council approves the consent text and setup checklist.
-2. Presence computer (Raspberry Pi + NetAlertX or similar) exposes one authenticated,
-   read-only endpoint returning a `PresenceSnapshot` for enrolled pilot IDs only.
-3. Add a `club-computer` implementation of `PresenceSource` that polls that endpoint through
-   a server function (keeping its credential on the server), and export it from
+2. The presence collector (HP mini PC or a separate Raspberry Pi/small computer, running
+   NetAlertX or similar) pushes a `PresenceSnapshot` for enrolled pilot IDs only to one
+   authenticated endpoint of this app. Outbound only: the club exposes no inbound ports.
+3. Add a `club-computer` implementation of `PresenceSource` that reads those snapshots through
+   a server function (keeping credentials on the server), and export it from
    `src/lib/presence/index.ts`. Set `demoControls` to `null` to hide all demo controls.
 4. Add sign-in so only participants reach `/` and only the pilot volunteer reaches `/admin`.
 5. Move the roster (enrollments) to storage kept apart from household/dues records.

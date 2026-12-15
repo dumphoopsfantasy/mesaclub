@@ -4,8 +4,9 @@ import type { ParticipantId, PilotState } from "./types";
  * The one seam between the screens and wherever presence comes from.
  *
  * Today: the in-memory demo source (demo-source.ts).
- * Later: a source that polls an authenticated API on the club presence computer
- * and maps its answer to PilotState. Screens only use this interface, so swapping
+ * Later: a source that reads the authenticated presence feed that the club's presence
+ * collector pushes out (outbound only: nothing connects into the club) and maps it to
+ * PilotState. Screens only use this interface, so swapping
  * the export in ./index.ts is the whole change on the front end.
  */
 export interface PresenceSource {

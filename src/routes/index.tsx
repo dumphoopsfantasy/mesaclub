@@ -14,15 +14,17 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Who's at the Club? — Hrisoclub Presence" },
+      { title: "Who's at the Club? — MesaClub" },
       {
         name: "description",
-        content: "See which participating members are at the club right now. Demo with sample data.",
+        content:
+          "See who's inside before you head over. Shows which participating members are at the club right now. Demo with sample data.",
       },
-      { property: "og:title", content: "Who's at the Club? — Hrisoclub Presence" },
+      { property: "og:title", content: "Who's at the Club? — MesaClub" },
       {
         property: "og:description",
-        content: "See which participating members are at the club right now. Demo with sample data.",
+        content:
+          "See who's inside before you head over. Shows which participating members are at the club right now. Demo with sample data.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -38,7 +40,7 @@ function Index() {
 
   return (
     <div className="min-h-screen bg-background">
-      <ClubHeader title="Who's at the Club?" />
+      <ClubHeader title="Who's at the Club?" showTagline />
 
       <main className="mx-auto max-w-2xl space-y-6 px-5 py-6">
         <DemoBanner>Sample names only. No real tracking is connected.</DemoBanner>
@@ -143,8 +145,8 @@ function Index() {
           <h2 className="text-xl font-bold">For the pilot team</h2>
           <PilotNav />
           <p className="text-base text-muted-foreground">
-            Prototype for the Cultural Center Hrisohorafiton "Alexander the Great", Worcester,
-            Massachusetts. Not published. No member data is collected.
+            MesaClub prototype for the Cultural Center Hrisohorafiton Alexander the Great,
+            Worcester, Massachusetts. Not published. No member data is collected.
           </p>
         </footer>
       </main>

@@ -2,7 +2,7 @@ import { useEffect, useSyncExternalStore } from "react";
 import { demoSource } from "./demo-source";
 import type { DemoControls, PresenceSource } from "./source";
 
-/** Swap this export for the club-computer API source when the real pilot starts. */
+/** Swap this export for the club-computer feed source when the real pilot starts. */
 export const presenceSource: PresenceSource = demoSource;
 
 /** Null once a real source is connected, which hides every demo control. */

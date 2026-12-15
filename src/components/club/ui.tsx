@@ -22,15 +22,27 @@ export function Meander() {
   );
 }
 
-export function ClubHeader({ title, children }: { title: string; children?: ReactNode }) {
+export const APP_NAME = "MesaClub";
+export const TAGLINE = "See who's inside before you head over.";
+export const CLUB_NAME = "Cultural Center Hrisohorafiton Alexander the Great";
+
+export function ClubHeader({
+  title,
+  showTagline = false,
+  children,
+}: {
+  title: string;
+  showTagline?: boolean;
+  children?: ReactNode;
+}) {
   return (
     <header className="bg-primary text-primary-foreground">
       <div className="mx-auto max-w-2xl px-5 pt-6 pb-4">
         {children}
-        <p className="text-base font-semibold tracking-wide text-gold">
-          Hrisohorafiton Cultural Center
-        </p>
+        <p className="font-display text-2xl font-bold tracking-wide text-gold">{APP_NAME}</p>
         <h1 className="mt-1 text-4xl leading-tight font-bold">{title}</h1>
+        {showTagline && <p className="mt-2 text-xl font-semibold">{TAGLINE}</p>}
+        <p className="mt-2 text-base text-primary-foreground/85">{CLUB_NAME}</p>
       </div>
       <Meander />
     </header>

@@ -81,17 +81,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Hrisoclub Presence" },
+      { title: "MesaClub — See who's inside before you head over" },
       {
         name: "description",
-        content: "Prototype of an opt-in Wi-Fi presence pilot for club regulars. Sample data only.",
+        content: "See who's inside before you head over. Prototype of an opt-in club Wi-Fi presence pilot. Sample data only.",
       },
       // Private pilot page: keep it out of search engines.
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Hrisoclub Presence" },
+      { property: "og:title", content: "MesaClub" },
       {
         property: "og:description",
-        content: "Prototype of an opt-in Wi-Fi presence pilot for club regulars. Sample data only.",
+        content: "See who's inside before you head over. Prototype of an opt-in club Wi-Fi presence pilot. Sample data only.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

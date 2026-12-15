@@ -61,9 +61,11 @@ Participation is voluntary. You may withdraw at any time by contacting:
 
 After withdrawal, the club will remove your enrolled device and stop showing your name in MesaClub. Withdrawal does not affect your club membership, dues, voting rights, or access to club programs.
 
-## Adults-only pilot
+## Age verification: 18 and older only
 
-The pilot is for adults only. Do not enroll a minor's phone.
+The pilot is for adults 18 years or older only. Do not enroll a minor's phone.
+
+Before enrollment, a council representative verifies age from the signed form date of birth and by viewing a government-issued ID or other reliable proof of age. The club records only that age was verified, who verified it, and the ID type viewed. The club does not copy the ID and does not record the ID number. If age cannot be verified, the person is not enrolled.
 
 ## Changes
 
@@ -81,6 +83,8 @@ By signing below, I confirm:
 
 **Printed name:** ______________________________
 
+**Date of birth:** ______________________________
+
 **Name to show in MesaClub:** ______________________________
 
 **Phone/device enrolled:** ______________________________
@@ -90,6 +94,12 @@ By signing below, I confirm:
 **Date:** ______________________________
 
 **Club representative receiving consent:** ______________________________
+
+**Age verified by:** ______________________________
+
+**ID type viewed (do not record ID number):** ______________________________
+
+**Age verification date:** ______________________________
 
 ---
 
@@ -156,9 +166,11 @@ By signing below, I confirm:
 
 Μετά την απόσυρση, ο σύλλογος θα αφαιρέσει τη δηλωμένη συσκευή σας και θα σταματήσει να δείχνει το όνομά σας στο MesaClub. Η απόσυρση δεν επηρεάζει τη συμμετοχή σας στον σύλλογο, τις συνδρομές, τα δικαιώματα ψήφου ή την πρόσβαση σε προγράμματα του συλλόγου.
 
-## Πιλοτικό πρόγραμμα μόνο για ενήλικες
+## Επαλήθευση ηλικίας: μόνο 18 ετών και άνω
 
-Το πιλοτικό πρόγραμμα είναι μόνο για ενήλικες. Μην δηλώνετε τηλέφωνο ανηλίκου.
+Το πιλοτικό πρόγραμμα είναι μόνο για ενήλικες 18 ετών και άνω. Μην δηλώνετε τηλέφωνο ανηλίκου.
+
+Πριν τη δήλωση, εκπρόσωπος του συμβουλίου επαληθεύει την ηλικία από την ημερομηνία γέννησης στην υπογεγραμμένη φόρμα και βλέποντας κρατική ταυτότητα ή άλλη αξιόπιστη απόδειξη ηλικίας. Ο σύλλογος καταγράφει μόνο ότι επαληθεύτηκε η ηλικία, ποιος την επαλήθευσε και το είδος ταυτότητας που είδαν. Ο σύλλογος δεν αντιγράφει την ταυτότητα και δεν καταγράφει τον αριθμό της. Αν η ηλικία δεν μπορεί να επαληθευτεί, το άτομο δεν δηλώνεται.
 
 ## Αλλαγές
 
@@ -176,6 +188,8 @@ By signing below, I confirm:
 
 **Ονοματεπώνυμο:** ______________________________
 
+**Ημερομηνία γέννησης:** ______________________________
+
 **Όνομα που θα εμφανίζεται στο MesaClub:** ______________________________
 
 **Τηλέφωνο/συσκευή που δηλώνεται:** ______________________________
@@ -185,3 +199,9 @@ By signing below, I confirm:
 **Ημερομηνία:** ______________________________
 
 **Εκπρόσωπος συλλόγου που λαμβάνει τη συγκατάθεση:** ______________________________
+
+**Επαλήθευση ηλικίας από:** ______________________________
+
+**Είδος ταυτότητας που είδαν (μην καταγράφετε αριθμό ταυτότητας):** ______________________________
+
+**Ημερομηνία επαλήθευσης ηλικίας:** ______________________________

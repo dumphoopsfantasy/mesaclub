@@ -157,7 +157,7 @@ function Index() {
           </span>
           <h2 className="mt-2 flex flex-wrap items-center justify-center gap-2 text-2xl leading-tight font-extrabold text-navy-foreground">
             <span>{headline}</span>
-            {status === "ok" && shown.length >= 8 && (
+            {status === "ok" && shown.length >= 5 && (
               <span
                 role="img"
                 aria-label={lang === "el" ? "Πολύς κόσμος" : "Busy night"}

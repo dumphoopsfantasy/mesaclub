@@ -78,6 +78,7 @@ Modelled on hrisoclub.com.
 | Type | System sans-serif, bold navy headlines, regular gray subheadings, no decorative serif, no remote fonts |
 | Buttons | Pill-shaped, navy or gold, full width on phones |
 | Emblem | The club's gold line-art Alexander the Great profile on royal blue (`public/hrisoclub-icon.svg`), in the top bar and as the home-screen icon. Never a generic or generated substitute. |
+| Dark look | Follows the phone or computer setting automatically (no switch in the app). Dark ink page, dark navy cards, navy bars, the same gold; headlines and buttons become light royal blue with dark text. Solid surfaces, same contrast target. |
 | Not used | Gradients, glass/blur, stock imagery, dense tables, tiny text |
 
 Sample names: Pete Sadoros, Jim Bookis, Val Tomessa (plus Maria A. and Costas V. in the roster).
@@ -158,6 +159,7 @@ real club members have been run yet.
 | Architecture | 0 | None |
 | Navigation and layout (phone, tablet, rotation) | 0 | Bottom-bar labels shrink slightly below 360px wide |
 | Language toggle (EN / ΕΛ), default and persistence | 0 | Greek wording not yet reviewed by a fluent speaker; first paint is English for a moment before a saved Greek choice applies; link-preview title and home-screen app description stay English |
+| Light and dark look (follows device setting) | 0 | Checked in the lab only, not on real phones; on a 320x640 phone the first name shows but its "Here now" label is partly under the bottom bar |
 | Add to home screen | 0 | Not yet tried on a real iPhone or Android phone |
 
 Not yet verified by a person: the Greek wording, screen readers on real devices, largest system text size on

@@ -82,21 +82,21 @@ function Index() {
 
   return (
     <Page title={h.title} compact>
-      <Card className="border-0 bg-navy p-4 text-center text-navy-foreground shadow-card min-[360px]:p-5">
+      <Card className="on-navy border-0 bg-navy p-4 text-center text-navy-foreground shadow-card min-[360px]:p-5">
         <p className="flex flex-wrap items-center justify-center gap-2 text-base font-semibold min-[360px]:text-lg">
           <DemoPill /> {h.madeUp}
         </p>
         <div role="status" className="mt-3">
           <span
             aria-hidden="true"
-            className="mx-auto flex size-11 items-center justify-center rounded-full bg-gold text-gold-foreground ring-4 ring-navy-foreground/20"
+            className="mx-auto flex size-11 items-center justify-center rounded-full bg-gold text-gold-foreground ring-4 ring-navy-foreground"
           >
             <Icon className={`size-6 shrink-0 ${status === "loading" ? "animate-spin" : ""}`} />
           </span>
           <h2 className="mt-2 text-3xl leading-tight font-extrabold min-[360px]:text-4xl">
             {headline}
           </h2>
-          <p className="mx-auto mt-1 max-w-md text-base font-semibold text-navy-foreground/90 min-[360px]:text-lg">
+          <p className="mx-auto mt-1 max-w-md text-base font-semibold min-[360px]:text-lg">
             {detail}
           </p>
         </div>

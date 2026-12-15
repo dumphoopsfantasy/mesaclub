@@ -28,3 +28,13 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Screens read presence only through `PresenceSource` (`src/lib/presence/source.ts`) via `usePilotState()`; never import sample data into a route. Why: the demo source will be replaced by an authenticated API from the club presence computer.
+- Pilot rules (who may be shown, withdrawal) live as pure functions in `src/lib/presence/rules.ts` with tests in `src/test/presence-rules.test.ts`. Why: they encode consent boundaries and must stay verifiable.
+- `Participant` holds only pilot id, first name and initials; never add or join household, dues or membership fields. Why: identity must stay separate from club records.
+- Demo-only actions go through `demoControls` (null when a real source is connected); never add a real check-in action. Why: presence is automatic via Wi-Fi only.
+- No remote fonts, analytics, tracking or third-party requests; fonts are system stacks in `src/styles.css`. Why: no external data collection.
+- Colors come from tokens in `src/styles.css` (blue `primary`, `gold`, ink `foreground`); no gradients; base font size is 18px and `text-xs`/`text-sm` are avoided. Why: legibility for older users.
+- Shared page frame and controls live in `src/components/club/ui.tsx`. Why: one place for large-type, large-target styling.

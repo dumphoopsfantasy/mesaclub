@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CircleAlert, CircleCheck, LoaderCircle, WifiOff } from "lucide-react";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type TouchEvent } from "react";
 
 import { APP_NAME, BigButton, Card, CLUB_NAME, DemoPill, Page } from "@/components/club/ui";
 import { useT } from "@/lib/i18n";
@@ -47,7 +47,7 @@ const demoStates: readonly PresenceStatus[] = ["ok", "loading", "stale", "error"
 
 function Index() {
   const state = usePilotState();
-  const { t, locale } = useT();
+  const { t, locale, lang } = useT();
   const h = t.home;
   const { status } = state.presence;
   const shown = shownParticipants(state);
@@ -80,28 +80,90 @@ function Index() {
 
   const hereLabel = status === "stale" ? h.hereAt(updated) : h.hereNow;
 
+  // Pull down from the top of the page to refresh, like a native phone app.
+  const pullStartY = useRef<number | null>(null);
+  const [pullDistance, setPullDistance] = useState(0);
+  const [refreshing, setRefreshing] = useState(false);
+  const pullThreshold = 64;
+  const pullLabel =
+    lang === "el"
+      ? refreshing
+        ? "Ανανέωση..."
+        : pullDistance >= pullThreshold
+          ? "Άφησέ το για ανανέωση"
+          : "Τράβηξε για ανανέωση"
+      : refreshing
+        ? "Refreshing..."
+        : pullDistance >= pullThreshold
+          ? "Release to refresh"
+          : "Pull to refresh";
+
+  function onTouchStart(event: TouchEvent) {
+    pullStartY.current = window.scrollY <= 0 ? event.touches[0].clientY : null;
+  }
+
+  function onTouchMove(event: TouchEvent) {
+    if (pullStartY.current === null || refreshing) return;
+    const distance = event.touches[0].clientY - pullStartY.current;
+    setPullDistance(distance > 0 ? Math.min(distance, 96) : 0);
+  }
+
+  function onTouchEnd() {
+    if (pullDistance >= pullThreshold && !refreshing) {
+      setRefreshing(true);
+      presenceSource.retry();
+      window.setTimeout(() => {
+        setRefreshing(false);
+        setPullDistance(0);
+      }, 700);
+    } else {
+      setPullDistance(0);
+    }
+    pullStartY.current = null;
+  }
+
   return (
-    <Page title={h.title} compact>
-      <Card className="on-navy border-0 bg-navy p-4 text-center text-navy-foreground shadow-card min-[360px]:p-5">
+    <div
+      onTouchStart={onTouchStart}
+      onTouchMove={onTouchMove}
+      onTouchEnd={onTouchEnd}
+      onTouchCancel={onTouchEnd}
+      style={{ overscrollBehaviorY: "contain" }}
+    >
+      {(pullDistance > 8 || refreshing) && (
+        <div
+          role="status"
+          className="pointer-events-none fixed top-20 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full bg-navy px-4 py-2 text-base font-bold text-navy-foreground shadow-card"
+          style={{ opacity: refreshing ? 1 : Math.min(pullDistance / pullThreshold, 1) }}
+        >
+          <LoaderCircle
+            aria-hidden="true"
+            className={`size-5 ${refreshing || pullDistance >= pullThreshold ? "animate-spin" : ""}`}
+          />
+          {pullLabel}
+        </div>
+      )}
+      <Page title={h.title} compact>
+      <Card className="border-0 bg-navy p-4 text-center text-navy-foreground shadow-card min-[360px]:p-5">
         <p className="flex flex-wrap items-center justify-center gap-2 text-base font-semibold min-[360px]:text-lg">
           <DemoPill /> {h.madeUp}
         </p>
-        <div role="status" className="mt-3">
+        <div role="status" className="mt-4">
           <span
             aria-hidden="true"
-            className="mx-auto flex size-11 items-center justify-center rounded-full bg-gold text-gold-foreground ring-4 ring-navy-foreground"
+            className="mx-auto flex size-11 items-center justify-center rounded-full bg-gold text-gold-foreground ring-4 ring-navy-foreground/20"
           >
             <Icon className={`size-6 shrink-0 ${status === "loading" ? "animate-spin" : ""}`} />
           </span>
           <h2 className="mt-2 text-3xl leading-tight font-extrabold min-[360px]:text-4xl">
             {headline}
           </h2>
-          <p className="mx-auto mt-1 max-w-md text-base font-semibold min-[360px]:text-lg">
+          <p className="mx-auto mt-1 max-w-md text-base font-semibold text-navy-foreground/90 min-[360px]:text-lg">
             {detail}
           </p>
         </div>
         {(status === "stale" || status === "error") && (
-          <BigButton tone="gold" className="mt-5" onClick={() => presenceSource.retry()}>
+          <BigButton className="mt-4" onClick={() => presenceSource.retry()}>
             {h.retry}
           </BigButton>
         )}
@@ -127,7 +189,7 @@ function Index() {
                       status === "ok" ? "whitespace-nowrap" : ""
                     }`}
                   >
-                    <span aria-hidden="true" className="size-3 shrink-0 rounded-full bg-gold-foreground" />
+                    <span aria-hidden="true" className="size-3 shrink-0 rounded-full bg-primary" />
                     {hereLabel}
                   </span>
                 </span>
@@ -217,6 +279,7 @@ function Index() {
           {h.footerAfterClub}
         </p>
       </footer>
-    </Page>
+      </Page>
+    </div>
   );
 }

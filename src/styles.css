@@ -227,7 +227,7 @@
 
   /* Larger base size for older readers: 1rem = 18px. */
   html {
-    font-size: 112.5%;
+    font-size: 100%;
     /* Navy behind the iPhone status bar and home indicator when installed. */
     background-color: var(--color-navy);
   }

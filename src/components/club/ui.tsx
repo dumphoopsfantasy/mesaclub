@@ -41,7 +41,7 @@ function LanguageToggle() {
           lang={option.lang}
           aria-pressed={lang === option.lang}
           onClick={() => setLanguage(option.lang)}
-          className="min-h-10 min-w-11 rounded-full px-2.5 text-sm font-extrabold tracking-wide aria-pressed:bg-gold aria-pressed:text-gold-foreground aria-pressed:underline aria-pressed:underline-offset-4 sm:px-5"
+          className="min-h-9 min-w-10 rounded-full px-2 text-[13px] font-extrabold tracking-wide aria-pressed:bg-gold aria-pressed:text-gold-foreground aria-pressed:underline aria-pressed:underline-offset-4 sm:px-5"
         >
           <span aria-hidden="true">{option.text}</span>
           <span className="sr-only">{option.name}</span>
@@ -78,14 +78,14 @@ export function AppShell({ children }: { children: ReactNode }) {
             alt={t.shell.emblemAlt}
             width={48}
             height={48}
-            className="size-10 shrink-0"
+            className="size-9 shrink-0"
           />
           <Link
             to="/"
             lang="en"
             className="flex min-h-12 min-w-0 flex-col justify-center leading-none"
           >
-            <span className="text-2xl font-extrabold tracking-tight">
+            <span className="text-xl font-extrabold tracking-tight">
               {APP_NAME}
             </span>
             <span className="mt-1 hidden text-sm font-semibold text-gold min-[430px]:block">
@@ -108,13 +108,13 @@ export function AppShell({ children }: { children: ReactNode }) {
                   <Link
                     to={item.to}
                     activeOptions={{ exact: item.exact }}
-                    className="flex min-h-16 flex-col items-center justify-center gap-0.5 px-0.5 py-1.5 text-[0.8rem] font-bold md:min-h-14 md:flex-row md:justify-start md:gap-3 md:rounded-xl md:px-4 md:text-lg"
+                    className="flex min-h-14 flex-col items-center justify-center gap-0.5 px-0.5 py-1.5 text-[0.8rem] font-bold md:min-h-14 md:flex-row md:justify-start md:gap-3 md:rounded-xl md:px-4 md:text-lg"
                     activeProps={{
                       className: "bg-gold text-gold-foreground",
                       "aria-current": "page",
                     }}
                   >
-                    <item.icon aria-hidden="true" className="size-6 shrink-0" />
+                    <item.icon aria-hidden="true" className="size-5 shrink-0" />
                     <span className="md:hidden">{t.shell.nav[item.key].short}</span>
                     <span className="hidden md:inline">{t.shell.nav[item.key].label}</span>
                   </Link>
@@ -168,7 +168,7 @@ export function Page({
         <h1
           className={cn(
             "leading-tight font-extrabold text-primary",
-            compact ? "text-2xl sm:text-3xl" : "text-3xl sm:text-4xl",
+            compact ? "text-[22px] sm:text-3xl" : "text-3xl sm:text-4xl",
           )}
         >
           {title}

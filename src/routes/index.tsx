@@ -155,7 +155,7 @@ function Index() {
           >
             <Icon className={`size-5 shrink-0 ${status === "loading" ? "animate-spin" : ""}`} />
           </span>
-          <h2 className="mt-2 text-2xl leading-tight font-extrabold min-[360px]:text-3xl">
+          <h2 className="mt-2 text-2xl leading-tight font-extrabold text-navy-foreground">
             {headline}
           </h2>
           <p className="mx-auto mt-1 max-w-md text-sm font-semibold text-navy-foreground/90 min-[360px]:text-base">
@@ -176,16 +176,16 @@ function Index() {
               <Card className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 border-l-8 border-l-gold p-3">
                 <span
                   aria-hidden="true"
-                  className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-lg font-extrabold text-primary-foreground ring-4 ring-gold"
+                  className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-base font-extrabold text-primary-foreground ring-4 ring-gold"
                 >
                   {person.initials}
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-xl leading-tight font-extrabold text-primary min-[360px]:text-2xl">
+                  <span className="block text-lg leading-tight font-extrabold text-primary">
                     {person.displayName}
                   </span>
                   <span
-                    className={`mt-1 inline-flex items-center gap-1.5 rounded-3xl bg-gold px-2.5 py-0.5 text-sm leading-snug font-bold text-gold-foreground ${
+                    className={`mt-1 inline-flex items-center gap-1.5 rounded-3xl bg-gold px-2.5 py-0.5 text-[13px] leading-snug font-bold text-gold-foreground ${
                       status === "ok" ? "whitespace-nowrap" : ""
                     }`}
                   >

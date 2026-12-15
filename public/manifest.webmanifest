@@ -1,0 +1,16 @@
+{
+  "name": "MesaClub",
+  "short_name": "MesaClub",
+  "description": "See who's inside before you head over.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0A3274",
+  "background_color": "#F3F4F6",
+  "icons": [
+    { "src": "/hrisoclub-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/hrisoclub-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/hrisoclub-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

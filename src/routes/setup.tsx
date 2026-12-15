@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
-import { DemoBanner, PilotPage } from "@/components/club/ui";
+import { DemoBanner, Page } from "@/components/club/ui";
 
 const TITLE = "Setup Checklist — MesaClub";
 const DESCRIPTION =
@@ -107,7 +107,7 @@ function SetupPage() {
     });
 
   return (
-    <PilotPage
+    <Page
       title="Setup Checklist"
       intro="What has to be in place before the real pilot starts. Everything uses equipment the club owns and free software."
     >
@@ -115,7 +115,7 @@ function SetupPage() {
         Planning list only. Ticks are not saved and nothing here touches the club network.
       </DemoBanner>
 
-      <p className="text-2xl font-bold" aria-live="polite">
+      <p className="text-center text-2xl font-extrabold text-primary" aria-live="polite">
         {done.size} of {steps.length} done
       </p>
 
@@ -125,8 +125,8 @@ function SetupPage() {
           return (
             <li key={step.id}>
               <label
-                className={`grid cursor-pointer grid-cols-[auto_minmax(0,1fr)] gap-4 rounded-2xl border-2 bg-card p-5 ${
-                  checked ? "border-primary" : "border-border"
+                className={`grid cursor-pointer grid-cols-[auto_minmax(0,1fr)] gap-4 rounded-2xl border-2 bg-card p-5 shadow-card ${
+                  checked ? "border-primary" : "border-transparent"
                 }`}
               >
                 <input
@@ -136,7 +136,7 @@ function SetupPage() {
                   className="mt-1 size-8 shrink-0 accent-primary"
                 />
                 <span className="min-w-0">
-                  <span className="block font-display text-2xl leading-snug font-bold">
+                  <span className="block text-2xl leading-snug font-extrabold text-primary">
                     {index + 1}. {step.title}
                   </span>
                   <span className="mt-2 block text-lg">{step.detail}</span>
@@ -146,6 +146,6 @@ function SetupPage() {
           );
         })}
       </ol>
-    </PilotPage>
+    </Page>
   );
 }

@@ -73,49 +73,54 @@
   --color-gold: var(--gold);
   --color-gold-foreground: var(--gold-foreground);
   --color-gold-soft: var(--gold-soft);
+  --color-navy: var(--navy);
+  --color-navy-foreground: var(--navy-foreground);
+  --shadow-card: var(--shadow-card);
   /* System fonts only: the prototype makes no requests to outside font services. */
-  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 :root {
-  /* Deep blue, white, warm gold and dark ink. No gradients. */
-  --radius: 0.875rem;
-  --background: oklch(0.985 0.006 85);
-  --foreground: oklch(0.2 0.035 262);
+  /* Matches hrisoclub.com: royal blue (#0E47A1), bright gold, pale gray page, white cards. No gradients. */
+  --radius: 1rem;
+  --background: oklch(0.967 0.003 264.5);
+  --foreground: oklch(0.278 0.03 256.8);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.035 262);
+  --card-foreground: oklch(0.278 0.03 256.8);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.035 262);
-  --primary: oklch(0.34 0.12 259);
-  --primary-foreground: oklch(0.99 0.004 85);
-  --secondary: oklch(0.95 0.02 255);
-  --secondary-foreground: oklch(0.28 0.1 259);
-  --muted: oklch(0.96 0.012 85);
-  --muted-foreground: oklch(0.4 0.03 262);
-  --accent: oklch(0.95 0.02 255);
-  --accent-foreground: oklch(0.28 0.1 259);
-  --gold: oklch(0.8 0.13 82);
-  --gold-foreground: oklch(0.2 0.035 262);
-  --gold-soft: oklch(0.95 0.05 88);
-  --destructive: oklch(0.47 0.17 27);
-  --destructive-foreground: oklch(0.99 0.004 85);
-  --border: oklch(0.82 0.02 262);
+  --popover-foreground: oklch(0.278 0.03 256.8);
+  --primary: oklch(0.422 0.157 260);
+  --primary-foreground: oklch(1 0 0);
+  --navy: oklch(0.335 0.122 260.3);
+  --navy-foreground: oklch(1 0 0);
+  --secondary: oklch(0.95 0.017 259.4);
+  --secondary-foreground: oklch(0.335 0.122 260.3);
+  --muted: oklch(0.95 0.017 259.4);
+  --muted-foreground: oklch(0.373 0.031 259.7);
+  --accent: oklch(0.95 0.017 259.4);
+  --accent-foreground: oklch(0.335 0.122 260.3);
+  --gold: oklch(0.861 0.173 91.9);
+  --gold-foreground: oklch(0.335 0.122 260.3);
+  --gold-soft: oklch(0.962 0.058 95.6);
+  --destructive: oklch(0.505 0.19 27.5);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.872 0.009 258.3);
   --input: oklch(0.6 0.03 262);
-  --ring: oklch(0.55 0.14 259);
-  --chart-1: oklch(0.34 0.12 259);
-  --chart-2: oklch(0.8 0.13 82);
+  --ring: oklch(0.422 0.157 260);
+  --shadow-card: 0 1px 2px oklch(0.278 0.03 256.8 / 8%), 0 6px 16px oklch(0.278 0.03 256.8 / 8%);
+  --chart-1: oklch(0.422 0.157 260);
+  --chart-2: oklch(0.861 0.173 91.9);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
   --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.2 0.035 262);
-  --sidebar-primary: oklch(0.34 0.12 259);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.95 0.02 255);
-  --sidebar-accent-foreground: oklch(0.28 0.1 259);
-  --sidebar-border: oklch(0.82 0.02 262);
-  --sidebar-ring: oklch(0.55 0.14 259);
+  --sidebar-foreground: oklch(0.278 0.03 256.8);
+  --sidebar-primary: oklch(0.422 0.157 260);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.95 0.017 259.4);
+  --sidebar-accent-foreground: oklch(0.335 0.122 260.3);
+  --sidebar-border: oklch(0.872 0.009 258.3);
+  --sidebar-ring: oklch(0.422 0.157 260);
 }
 
 .dark {
@@ -162,6 +167,8 @@
   /* Larger base size for older readers: 1rem = 18px. */
   html {
     font-size: 112.5%;
+    /* Navy behind the iPhone status bar and home indicator when installed. */
+    background-color: var(--color-navy);
   }
 
   body {
@@ -169,12 +176,16 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     line-height: 1.55;
+    overflow-wrap: break-word;
+    -webkit-text-size-adjust: 100%;
   }
 
   h1,
   h2,
   h3 {
-    font-family: var(--font-display);
+    color: var(--color-primary);
+    font-weight: 800;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
 

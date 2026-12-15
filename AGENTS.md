@@ -36,6 +36,9 @@ use the editor.
 - `Participant` holds only pilot id, first name and initials; never add or join household, dues or membership fields. Why: identity must stay separate from club records.
 - Demo-only actions go through `demoControls` (null when a real source is connected); never add a real check-in action. Why: presence is automatic via Wi-Fi only.
 - No remote fonts, analytics, tracking or third-party requests; fonts are system stacks in `src/styles.css`. Why: no external data collection.
-- Colors come from tokens in `src/styles.css` (blue `primary`, `gold`, ink `foreground`); no gradients; base font size is 18px and `text-xs`/`text-sm` are avoided. Why: legibility for older users.
+- Colors come from tokens in `src/styles.css` (royal blue `primary`, darker `navy` for bars, `gold`, pale gray `background`, white cards with `shadow-card`); no gradients; sans-serif only; base font size is 18px and `text-xs`/`text-sm` are avoided. Why: matches hrisoclub.com and stays legible for older users.
 - App name, tagline and club name are the constants in `src/components/club/ui.tsx`; never hard-code them in a header. Why: one place to rebrand.
+- Top bar and bottom navigation are `AppShell`, rendered once in `src/routes/__root.tsx`; routes render `<Page>` only and must fit 320px wide without horizontal scroll (stack, never tables). Why: phone-first, one-handed use with iPhone safe areas.
+- Home-screen support is manifest-only (`public/manifest.webmanifest`); no service worker. Why: offline was not requested and workers break previews.
+- The club emblem is `public/hrisoclub-icon.svg` via `CLUB_ICON_SRC`; never swap in a generic or generated icon. Why: it is the club's own mark.
 - Shared page frame and controls live in `src/components/club/ui.tsx`. Why: one place for large-type, large-target styling.

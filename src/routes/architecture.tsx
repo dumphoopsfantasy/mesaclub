@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, Cpu, MonitorSmartphone, Smartphone, Wifi } from "lucide-react";
 
-import { BulletList, DemoBanner, PilotPage, Section } from "@/components/club/ui";
+import { BulletList, DemoBanner, Page, Section } from "@/components/club/ui";
 
 const TITLE = "Architecture — MesaClub";
 const DESCRIPTION =
@@ -46,7 +46,7 @@ const flow = [
 
 function ArchitecturePage() {
   return (
-    <PilotPage
+    <Page
       title="Architecture"
       intro="How the real pilot would work, in four steps. None of it is connected in this prototype."
     >
@@ -58,12 +58,12 @@ function ArchitecturePage() {
             {index > 0 && (
               <ArrowDown aria-hidden="true" className="mx-auto my-2 size-9 text-primary" />
             )}
-            <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-2xl border-2 border-primary bg-card p-5">
-              <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+            <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-2xl bg-card p-5 shadow-card">
+              <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground ring-4 ring-gold">
                 <step.icon aria-hidden="true" className="size-8" />
               </span>
               <span className="min-w-0">
-                <span className="block font-display text-2xl leading-snug font-bold">
+                <span className="block text-2xl leading-snug font-extrabold text-primary">
                   {index + 1}. {step.title}
                 </span>
                 <span className="mt-1 block text-lg">{step.text}</span>
@@ -73,8 +73,8 @@ function ArchitecturePage() {
         ))}
       </ol>
 
-      <section className="rounded-2xl bg-primary p-5 text-primary-foreground">
-        <h2 className="text-2xl font-bold text-gold">Wi-Fi detects the phone, not the person</h2>
+      <section className="rounded-2xl bg-navy p-5 text-navy-foreground shadow-card">
+        <h2 className="text-2xl text-gold">Wi-Fi detects the phone, not the person</h2>
         <p className="mt-3 text-lg">
           The system only knows that a phone is connected to the club Wi-Fi. It cannot know who is
           holding it, or whether anyone is. Treat “Here now” as a good hint, not a promise.
@@ -175,6 +175,6 @@ function ArchitecturePage() {
           ]}
         />
       </Section>
-    </PilotPage>
+    </Page>
   );
 }

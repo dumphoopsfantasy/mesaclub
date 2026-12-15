@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { BulletList, DemoBanner, PilotPage, Section } from "@/components/club/ui";
+import { BulletList, DemoBanner, Page, Section } from "@/components/club/ui";
 
 const TITLE = "Consent — MesaClub";
 const DESCRIPTION =
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/consent")({
 
 function ConsentPage() {
   return (
-    <PilotPage
+    <Page
       title="Consent"
       intro="Draft wording for the paper form each participant reads and signs. Taking part is a choice. Nobody is added without signing."
     >
@@ -90,8 +90,8 @@ function ConsentPage() {
         />
       </Section>
 
-      <section className="rounded-2xl border-2 border-primary bg-card p-5">
-        <h2 className="text-2xl font-bold text-primary">Signature (on paper)</h2>
+      <section className="rounded-2xl border-t-8 border-gold bg-card p-5 shadow-card">
+        <h2 className="text-2xl">Signature (on paper)</h2>
         <p className="mt-3 text-lg">
           I have read this, or it was read to me, and I choose to take part.
         </p>
@@ -107,6 +107,6 @@ function ConsentPage() {
           The signed paper is kept by the council, separate from this page.
         </p>
       </section>
-    </PilotPage>
+    </Page>
   );
 }

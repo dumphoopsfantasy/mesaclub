@@ -46,6 +46,23 @@ right now.
 - 5 GHz is more localized but may have weaker basement coverage; 2.4 GHz reaches farther and
   may detect people upstairs or outside.
 
+## Club icon
+
+`public/hrisoclub-icon.svg` is the club's Alexander the Great emblem (gold line-art profile
+facing right on royal blue `#0D47A1`, thin gold border), copied from the emblem published at
+`https://hrisoclub.com/favicon.svg`. It is used in the top bar, as the browser icon
+(`public/favicon.svg`) and for the home-screen icons (`public/hrisoclub-icon-192.png`,
+`hrisoclub-icon-512.png`, `hrisoclub-icon-maskable-512.png`, `apple-touch-icon.png`).
+
+If the council wants the original JPG instead, upload it and regenerate those files from it;
+the header reads the path from `CLUB_ICON_SRC` in `src/components/club/ui.tsx`.
+
+## Mobile and home screen
+
+Phone-first: navy top bar, bottom navigation within thumb reach, iPhone safe-area padding,
+18px base type and 56px+ touch targets. `public/manifest.webmanifest` lets a phone add
+MesaClub to the home screen. There is no service worker and no offline mode.
+
 ## Screens
 
 | Path | Screen |

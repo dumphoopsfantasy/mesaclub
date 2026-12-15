@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { BigButton, DemoBanner, PilotPage } from "@/components/club/ui";
+import { BigButton, DemoBanner, Page } from "@/components/club/ui";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -48,13 +48,13 @@ function formatLastSeen(iso: string | null): string {
 
 function Fact({ label, value, good }: { label: string; value: string; good: boolean }) {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-t border-border py-2.5">
+    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-border py-2.5">
       <dt className="text-lg text-muted-foreground">{label}</dt>
       <dd
         className={
           good
-            ? "rounded-lg bg-primary px-3 py-1 text-lg font-bold text-primary-foreground"
-            : "rounded-lg border-2 border-border px-3 py-1 text-lg font-bold"
+            ? "rounded-full bg-primary px-4 py-1 text-right text-lg font-bold text-primary-foreground"
+            : "rounded-full bg-secondary px-4 py-1 text-right text-lg font-bold text-secondary-foreground"
         }
       >
         {value}
@@ -67,7 +67,7 @@ function AdminPage() {
   const state = usePilotState();
 
   return (
-    <PilotPage
+    <Page
       title="Pilot Admin"
       intro="The short list a council volunteer would keep for the pilot: who agreed, whose phone is set up, and who can open the page."
     >
@@ -80,10 +80,10 @@ function AdminPage() {
           const present = state.presence.presentIds.includes(entry.participantId);
           const withdrawn = entry.consent === "withdrawn";
           return (
-            <li key={entry.participantId} className="rounded-2xl border-2 border-border bg-card p-5">
+            <li key={entry.participantId} className="rounded-2xl bg-card p-5 shadow-card">
               <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
-                <h2 className="truncate text-3xl font-bold">{entry.rosterName}</h2>
-                <span className="rounded-md bg-gold px-2 py-0.5 text-base font-bold text-gold-foreground uppercase">
+                <h2 className="truncate text-3xl">{entry.rosterName}</h2>
+                <span className="rounded-full bg-gold px-3 py-0.5 text-base font-bold text-gold-foreground uppercase">
                   Sample
                 </span>
               </div>
@@ -118,11 +118,11 @@ function AdminPage() {
                 ) : (
                   <AlertDialog>
                     <AlertDialogTrigger asChild>
-                      <BigButton tone="danger">Withdraw and remove {entry.rosterName}</BigButton>
+                      <BigButton tone="danger">Withdraw {entry.rosterName}</BigButton>
                     </AlertDialogTrigger>
-                    <AlertDialogContent className="rounded-2xl">
+                    <AlertDialogContent className="w-[calc(100%_-_2rem)] rounded-2xl">
                       <AlertDialogHeader>
-                        <AlertDialogTitle className="text-2xl">
+                        <AlertDialogTitle className="text-2xl font-extrabold">
                           Withdraw {entry.rosterName}?
                         </AlertDialogTitle>
                         <AlertDialogDescription className="text-lg text-foreground">
@@ -132,11 +132,11 @@ function AdminPage() {
                         </AlertDialogDescription>
                       </AlertDialogHeader>
                       <AlertDialogFooter className="gap-3 sm:space-x-0">
-                        <AlertDialogCancel className="min-h-14 text-lg font-bold">
+                        <AlertDialogCancel className="min-h-14 rounded-full border-2 border-primary text-lg font-bold text-primary">
                           Keep in pilot
                         </AlertDialogCancel>
                         <AlertDialogAction
-                          className="min-h-14 bg-destructive text-lg font-bold text-destructive-foreground hover:bg-destructive/90"
+                          className="min-h-14 rounded-full bg-destructive text-lg font-bold text-destructive-foreground hover:bg-destructive/90"
                           onClick={() => presenceSource.withdraw(entry.participantId)}
                         >
                           Yes, withdraw
@@ -151,16 +151,16 @@ function AdminPage() {
         })}
       </ul>
 
-      <p className="text-lg text-muted-foreground">
+      <p className="text-center text-lg text-muted-foreground">
         "Last seen" is for the pilot volunteer only, to check that a phone is working. Participants
         never see it, and no list of arrivals or departures is kept.
       </p>
 
       {demoControls && (
-        <BigButton tone="outline" onClick={() => demoControls?.reset()}>
+        <BigButton tone="gold" onClick={() => demoControls?.reset()}>
           Reset sample data
         </BigButton>
       )}
-    </PilotPage>
+    </Page>
   );
 }

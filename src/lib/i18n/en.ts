@@ -186,9 +186,9 @@ export const en = {
       "Stopping does not affect my membership or my welcome at the club in any way.",
     ],
     signTitle: "Signature (on paper)",
-    signText: "I have read this, or it was read to me, and I choose to take part.",
-    signFields: ["Name", "Signature", "Date", "Explained by (council member)"],
-    signNote: "The signed paper is kept by the council, separate from this page.",
+    signText: "I confirm I am 18 years or older. I have read this, or it was read to me, and I choose to take part.",
+    signFields: ["Name", "Date of birth", "Signature", "Date", "Age verified by (council member)", "ID type viewed (do not record ID number)", "Explained by (council member)"],
+    signNote: "18+ only. Council verifies age before enrollment. Do not copy the ID or record the ID number. The signed paper is kept by the council, separate from this page.",
   },
   setup: {
     title: "Setup Checklist",

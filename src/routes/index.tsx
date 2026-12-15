@@ -99,12 +99,13 @@ function Index() {
           : "Pull to refresh";
 
   function onTouchStart(event: TouchEvent) {
-    pullStartY.current = window.scrollY <= 0 ? event.touches[0].clientY : null;
+    pullStartY.current = window.scrollY <= 0 ? (event.touches[0]?.clientY ?? null) : null;
   }
 
   function onTouchMove(event: TouchEvent) {
-    if (pullStartY.current === null || refreshing) return;
-    const distance = event.touches[0].clientY - pullStartY.current;
+    const touch = event.touches[0];
+    if (pullStartY.current === null || refreshing || !touch) return;
+    const distance = touch.clientY - pullStartY.current;
     setPullDistance(distance > 0 ? Math.min(distance, 96) : 0);
   }
 

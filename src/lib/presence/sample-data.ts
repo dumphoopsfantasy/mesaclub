@@ -30,5 +30,5 @@ export const sampleState: PilotState = {
     { participantId: "maria", rosterName: "Maria A.", consent: "pending", phoneEnrolled: false, pageAccess: false, lastSeenAt: null },
     { participantId: "costas", rosterName: "Costas V.", consent: "withdrawn", phoneEnrolled: false, pageAccess: false, lastSeenAt: null },
   ],
-  presence: { status: "loading", presentIds: ["pete", "jim", "val", "conne", "scott", "archie", "cole"], updatedAt: null, source: "demo" },
+  presence: { status: "loading", presentIds: ["pete", "jim", "val"], updatedAt: null, source: "demo" },
 };

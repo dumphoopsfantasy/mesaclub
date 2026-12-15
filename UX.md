@@ -81,7 +81,8 @@ Modelled on hrisoclub.com.
 | Dark look | Follows the phone or computer setting automatically (no switch in the app). Dark ink page, dark navy cards, navy bars, the same gold; headlines and buttons become light royal blue with dark text. Solid surfaces, same contrast target. |
 | Not used | Gradients, glass/blur, stock imagery, dense tables, tiny text |
 
-Sample names: Pete Sadoros, Jim Bookis, Val Tomessa (plus Maria A. and Costas V. in the roster).
+The demo starts and resets with Pete Sadoros, Jim Bookis, and Val Tomessa present.
+The other fictional participants remain available in the demo toggles; Maria A. and Costas V. are consent examples in the roster.
 
 ## 3. Real-user testing checklist
 

@@ -120,7 +120,7 @@ Setup Checklist and Architecture (council / technical volunteer)
 - [ ] Can they explain "Wi-Fi detects the phone, not the person" back to you?
 
 Greek review checklist (a fluent Greek speaker from the club, ideally one older regular and
-one council member, with the toggle on Ελληνικά)
+one council member, with the toggle on ΕΛ)
 - [ ] Does every screen read like something a club member would say, not like a translation?
 - [ ] Is the informal singular ("Δες", "Δοκίμασε ξανά") the right tone for older regulars, or should it be the polite plural?
 - [ ] Are these word choices right: «Σύλλογος» for the club, «πιλοτικό» for the pilot, «συναίνεση» for consent, «δηλωμένο κινητό» for an enrolled phone, «υπολογιστής παρουσίας» for the presence collector, «αποχώρηση» for withdrawal?
@@ -157,7 +157,7 @@ real club members have been run yet.
 | Setup Checklist | 0 | Ticks are not saved between visits |
 | Architecture | 0 | None |
 | Navigation and layout (phone, tablet, rotation) | 0 | Bottom-bar labels shrink slightly below 360px wide |
-| Language toggle (EN / Ελληνικά), default and persistence | 0 | Greek wording not yet reviewed by a fluent speaker; first paint is English for a moment before a saved Greek choice applies; link-preview title and home-screen app description stay English |
+| Language toggle (EN / ΕΛ), default and persistence | 0 | Greek wording not yet reviewed by a fluent speaker; first paint is English for a moment before a saved Greek choice applies; link-preview title and home-screen app description stay English |
 | Add to home screen | 0 | Not yet tried on a real iPhone or Android phone |
 
 Not yet verified by a person: the Greek wording, screen readers on real devices, largest system text size on

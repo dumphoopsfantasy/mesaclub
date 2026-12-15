@@ -41,7 +41,7 @@ function LanguageToggle() {
           lang={option.lang}
           aria-pressed={lang === option.lang}
           onClick={() => setLanguage(option.lang)}
-          className="min-h-11 min-w-12 rounded-full px-3 text-base font-extrabold tracking-wide aria-pressed:bg-gold aria-pressed:text-gold-foreground aria-pressed:underline aria-pressed:underline-offset-4 sm:px-5"
+          className="min-h-10 min-w-11 rounded-full px-2.5 text-sm font-extrabold tracking-wide aria-pressed:bg-gold aria-pressed:text-gold-foreground aria-pressed:underline aria-pressed:underline-offset-4 sm:px-5"
         >
           <span aria-hidden="true">{option.text}</span>
           <span className="sr-only">{option.name}</span>
@@ -78,17 +78,17 @@ export function AppShell({ children }: { children: ReactNode }) {
             alt={t.shell.emblemAlt}
             width={48}
             height={48}
-            className="size-[clamp(2rem,11vw,3rem)] shrink-0"
+            className="size-10 shrink-0"
           />
           <Link
             to="/"
             lang="en"
             className="flex min-h-12 min-w-0 flex-col justify-center leading-none"
           >
-            <span className="text-[clamp(1.35rem,6.2vw,2rem)] font-extrabold tracking-tight">
+            <span className="text-2xl font-extrabold tracking-tight">
               {APP_NAME}
             </span>
-            <span className="mt-1 hidden text-base font-semibold text-gold min-[430px]:block">
+            <span className="mt-1 hidden text-sm font-semibold text-gold min-[430px]:block">
               {t.tagline}
             </span>
           </Link>
@@ -108,19 +108,20 @@ export function AppShell({ children }: { children: ReactNode }) {
                   <Link
                     to={item.to}
                     activeOptions={{ exact: item.exact }}
-                    className="flex min-h-18 flex-col items-center justify-center gap-1 px-0.5 py-2 text-[clamp(0.85rem,4.2vw,1.05rem)] font-bold md:min-h-14 md:flex-row md:justify-start md:gap-3 md:rounded-xl md:px-4 md:text-lg"
+                    className="flex min-h-16 flex-col items-center justify-center gap-0.5 px-0.5 py-1.5 text-[0.8rem] font-bold md:min-h-14 md:flex-row md:justify-start md:gap-3 md:rounded-xl md:px-4 md:text-lg"
                     activeProps={{
                       className: "bg-gold text-gold-foreground",
                       "aria-current": "page",
                     }}
                   >
-                    <item.icon aria-hidden="true" className="size-7 shrink-0" />
+                    <item.icon aria-hidden="true" className="size-6 shrink-0" />
                     <span className="md:hidden">{t.shell.nav[item.key].short}</span>
                     <span className="hidden md:inline">{t.shell.nav[item.key].label}</span>
                   </Link>
                 </li>
               ))}
             </ul>
+            <p className="hidden px-4 pt-6 text-base md:block">{t.tagline}</p>
           </div>
         </nav>
 
@@ -159,7 +160,7 @@ export function Page({
   return (
     <div
       className={cn(
-        "mx-auto max-w-xl px-4 md:max-w-2xl md:px-6 md:pt-4",
+        "mx-auto max-w-xl px-4 md:max-w-2xl md:px-6",
         compact ? "space-y-3 pt-3 min-[360px]:space-y-4 min-[360px]:pt-4" : "space-y-5 pt-6",
       )}
     >
@@ -167,7 +168,7 @@ export function Page({
         <h1
           className={cn(
             "leading-tight font-extrabold text-primary",
-            compact ? "text-[1.7rem] sm:text-3xl" : "text-3xl sm:text-4xl",
+            compact ? "text-2xl sm:text-3xl" : "text-3xl sm:text-4xl",
           )}
         >
           {title}
@@ -195,7 +196,7 @@ export function DemoBanner({ children }: { children: ReactNode }) {
   return (
     <p
       role="note"
-      className="rounded-2xl bg-gold px-4 py-3 text-center text-lg text-gold-foreground shadow-card"
+      className="rounded-xl bg-gold px-4 py-3 text-center text-lg text-gold-foreground"
     >
       <strong className="font-extrabold tracking-wide uppercase">{t.demo.strong}</strong> {children}
     </p>
@@ -226,7 +227,7 @@ export function BigButton({
       className={cn(
         "inline-flex min-h-14 w-full items-center justify-center rounded-full border-2 px-6 py-3 text-center text-lg leading-snug font-bold shadow-card transition-colors disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none",
         tone === "primary" &&
-          "border-primary bg-primary text-primary-foreground hover:border-navy hover:bg-navy hover:text-navy-foreground",
+          "border-primary bg-primary text-primary-foreground hover:border-navy hover:bg-navy",
         tone === "gold" && "border-gold bg-gold text-gold-foreground hover:border-navy",
         tone === "outline" && "border-primary bg-card text-primary hover:bg-secondary",
         tone === "dangerSolid" &&
@@ -242,9 +243,9 @@ export function BigButton({
 
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="rounded-3xl border border-border bg-card p-5 shadow-card sm:p-6">
-      <h2 className="border-l-8 border-gold pl-3 text-2xl leading-snug">{title}</h2>
-      <div className="mt-4 space-y-3 text-lg">{children}</div>
+    <section className="rounded-2xl bg-card p-5 shadow-card">
+      <h2 className="text-2xl">{title}</h2>
+      <div className="mt-3 space-y-3 text-lg">{children}</div>
     </section>
   );
 }

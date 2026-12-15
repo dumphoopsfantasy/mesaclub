@@ -144,21 +144,21 @@ function Index() {
         </div>
       )}
       <Page title={h.title} compact>
-      <Card className="border-0 bg-navy p-4 text-center text-navy-foreground shadow-card min-[360px]:p-5">
-        <p className="flex flex-wrap items-center justify-center gap-2 text-base font-semibold min-[360px]:text-lg">
+      <Card className="border-0 bg-navy p-4 text-center text-navy-foreground shadow-card">
+        <p className="flex flex-wrap items-center justify-center gap-2 text-sm font-semibold">
           <DemoPill /> {h.madeUp}
         </p>
-        <div role="status" className="mt-4">
+        <div role="status" className="mt-3">
           <span
             aria-hidden="true"
-            className="mx-auto flex size-11 items-center justify-center rounded-full bg-gold text-gold-foreground ring-4 ring-navy-foreground/20"
+            className="mx-auto flex size-9 items-center justify-center rounded-full bg-gold text-gold-foreground ring-4 ring-navy-foreground/20"
           >
-            <Icon className={`size-6 shrink-0 ${status === "loading" ? "animate-spin" : ""}`} />
+            <Icon className={`size-5 shrink-0 ${status === "loading" ? "animate-spin" : ""}`} />
           </span>
-          <h2 className="mt-2 text-3xl leading-tight font-extrabold min-[360px]:text-4xl">
+          <h2 className="mt-2 text-2xl leading-tight font-extrabold min-[360px]:text-3xl">
             {headline}
           </h2>
-          <p className="mx-auto mt-1 max-w-md text-base font-semibold text-navy-foreground/90 min-[360px]:text-lg">
+          <p className="mx-auto mt-1 max-w-md text-sm font-semibold text-navy-foreground/90 min-[360px]:text-base">
             {detail}
           </p>
         </div>
@@ -173,19 +173,19 @@ function Index() {
         <ul aria-label={hereLabel} className="space-y-3">
           {shown.map((person) => (
             <li key={person.id}>
-              <Card className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 border-l-8 border-l-gold p-3 min-[360px]:gap-4 min-[360px]:p-4">
+              <Card className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 border-l-8 border-l-gold p-3">
                 <span
                   aria-hidden="true"
-                  className="flex size-14 shrink-0 items-center justify-center rounded-full bg-primary text-xl font-extrabold min-[360px]:size-16 min-[360px]:text-2xl text-primary-foreground ring-4 ring-gold"
+                  className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-lg font-extrabold text-primary-foreground ring-4 ring-gold"
                 >
                   {person.initials}
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-2xl leading-tight font-extrabold text-primary min-[360px]:text-[1.7rem]">
+                  <span className="block text-xl leading-tight font-extrabold text-primary min-[360px]:text-2xl">
                     {person.displayName}
                   </span>
                   <span
-                    className={`mt-1 inline-flex items-center gap-2 rounded-3xl bg-gold px-3 py-0.5 text-base leading-snug font-bold text-gold-foreground min-[360px]:px-3.5 min-[360px]:text-lg ${
+                    className={`mt-1 inline-flex items-center gap-1.5 rounded-3xl bg-gold px-2.5 py-0.5 text-sm leading-snug font-bold text-gold-foreground ${
                       status === "ok" ? "whitespace-nowrap" : ""
                     }`}
                   >

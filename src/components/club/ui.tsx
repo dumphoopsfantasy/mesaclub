@@ -41,7 +41,7 @@ function LanguageToggle() {
           lang={option.lang}
           aria-pressed={lang === option.lang}
           onClick={() => setLanguage(option.lang)}
-          className="min-h-12 min-w-14 rounded-full px-3 text-lg font-extrabold tracking-wide aria-pressed:bg-gold aria-pressed:text-gold-foreground aria-pressed:underline aria-pressed:underline-offset-4 sm:px-5"
+          className="min-h-11 min-w-12 rounded-full px-3 text-base font-extrabold tracking-wide aria-pressed:bg-gold aria-pressed:text-gold-foreground aria-pressed:underline aria-pressed:underline-offset-4 sm:px-5"
         >
           <span aria-hidden="true">{option.text}</span>
           <span className="sr-only">{option.name}</span>
@@ -168,12 +168,12 @@ export function Page({
         <h1
           className={cn(
             "leading-tight font-extrabold text-primary",
-            compact ? "text-3xl sm:text-4xl" : "text-3xl sm:text-4xl",
+            compact ? "text-[1.7rem] sm:text-3xl" : "text-3xl sm:text-4xl",
           )}
         >
           {title}
         </h1>
-        <div aria-hidden="true" className="mx-auto mt-2 h-1.5 w-20 rounded-full bg-gold" />
+        <div aria-hidden="true" className="mx-auto mt-1.5 h-1 w-16 rounded-full bg-gold" />
         {intro && <div className="mt-2 text-xl text-muted-foreground">{intro}</div>}
       </div>
       {children}

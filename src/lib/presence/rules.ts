@@ -84,3 +84,10 @@ export function removeParticipant(state: PilotState, id: ParticipantId): PilotSt
     },
   };
 }
+
+/** "Updated just now" applies only while the last successful reading is under a minute old. */
+export function isJustUpdated(updatedAt: string | null, nowMs: number): boolean {
+  if (!updatedAt) return false;
+  const age = nowMs - new Date(updatedAt).getTime();
+  return age >= 0 && age < 60_000;
+}

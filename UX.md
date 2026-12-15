@@ -10,6 +10,8 @@ Sample data only. Not published.
 1. **Answer first.** The first screen immediately shows who is here now, the last-updated time
    and the demo/live status. No marketing hero, no small talk, no check-in button.
 2. **Clear states.** Every state has specific words:
+   - Normal: "Updated just now." during the first minute after a reading, then "Last
+     updated <time>."
    - Loading: "Checking who is here…" with what is being asked.
    - Nobody here: "Nobody is here right now."
    - Stale/offline: says it may be out of date, shows the last successful update, labels each
@@ -40,6 +42,26 @@ Sample data only. Not published.
    pale gray and gold. The only see-through layer is the dark backdrop behind a confirmation,
    which becomes solid when the phone asks for reduced transparency.
 8. **Keep this file current**, including the tracker in section 4.
+9. **Bilingual.** Every screen works fully in English and Greek.
+   - Toggle: "EN | Ελληνικά" sits in the top bar on every screen, on one row with the emblem
+     and the MesaClub wordmark down to 320px wide. Each button is at least 44px tall and wide,
+     is named in its own language ("English", "Ελληνικά"), and the selected one is gold,
+     underlined and announced as pressed.
+   - Default language: English, unless the browser language is Greek.
+   - Persistence: the choice is remembered on the device and restored after a reload. A saved
+     choice always wins over the browser language.
+   - Everything is translated: screens, demo controls, loading/empty/offline/error states,
+     confirmations, result and undo messages, buttons, navigation, footer, accessibility
+     labels and the browser-tab title. Never translated: MesaClub, Cultural Center
+     Hrisohorafiton Alexander the Great, and the sample names Pete Sadoros, Jim Bookis and
+     Val Tomessa.
+   - Greek is written as natural spoken Greek, not word for word. Fixed wordings: tagline
+     "Δες ποιος είναι μέσα πριν πας"; Who's here "Ποιος είναι εδώ"; Here now "Εδώ τώρα";
+     Updated just now "Μόλις ενημερώθηκε"; "Δοκιμαστικά δεδομένα. Ψεύτικα ονόματα, όχι
+     πραγματικά μέλη."
+   - Times and dates follow the selected language (4:32 PM / 4:32 μ.μ.), and the page's
+     language is marked as Greek for screen readers when Greek is selected.
+   - New text is always added in both languages at the same time.
 
 ## 2. Visual identity
 
@@ -97,6 +119,21 @@ Setup Checklist and Architecture (council / technical volunteer)
 - [ ] Can they tick steps with a thumb and read the count?
 - [ ] Can they explain "Wi-Fi detects the phone, not the person" back to you?
 
+Greek review checklist (a fluent Greek speaker from the club, ideally one older regular and
+one council member, with the toggle on Ελληνικά)
+- [ ] Does every screen read like something a club member would say, not like a translation?
+- [ ] Is the informal singular ("Δες", "Δοκίμασε ξανά") the right tone for older regulars, or should it be the polite plural?
+- [ ] Are these word choices right: «Σύλλογος» for the club, «πιλοτικό» for the pilot, «συναίνεση» for consent, «δηλωμένο κινητό» for an enrolled phone, «υπολογιστής παρουσίας» for the presence collector, «αποχώρηση» for withdrawal?
+- [ ] Bottom-bar short labels: Εδώ, Λίστα, Όροι, Βήματα, Σχέδιο. Is «Όροι» clear enough for the Consent screen? (The full word «Συναίνεση» does not fit the bottom bar on phones.)
+- [ ] Names stay in Latin letters, so sentences use «ο/η» and «τον/την» (for example «Να αφαιρεθεί ο/η Val Tomessa από το πιλοτικό;»). Acceptable, or reword?
+- [ ] Technical terms kept in English beside the Greek (access point, client isolation, key fob, DHCP, API, Private Wi-Fi Address / Fixed): are the Greek iPhone setting names correct on a phone set to Greek?
+- [ ] Consent text: is it accurate and complete compared with the English, line by line? The council must approve both versions.
+- [ ] Times read correctly (π.μ. / μ.μ.) and nothing shows a doubled full stop.
+- [ ] Switch language on each screen, mid-task (for example with a confirmation open or a result showing): nothing is lost and nothing stays in the other language.
+- [ ] Close and reopen the page: is the chosen language still selected?
+- [ ] With the phone set to Greek and no earlier choice: does the page open in Greek?
+- [ ] Largest text size in Greek: is anything cut off, especially the top bar and bottom bar?
+
 Assistive settings (tester, on one iPhone and one Android phone)
 - [ ] VoiceOver / TalkBack: every control is announced with a meaningful name; status changes are read out.
 - [ ] Reduce Motion on: nothing spins or slides.
@@ -108,7 +145,7 @@ could not finish the task, or misread who is at the club.
 
 ## 4. Blocking issues per flow (target: 0)
 
-Last reviewed in the lab build (automated checks at 320, 430 and 820px wide). No sessions with
+Last reviewed in the lab build (automated checks at 320, 360, 390, 430 and 820px wide, in English and Greek). No sessions with
 real club members have been run yet.
 
 | Flow | Blocking issues | Open non-blocking notes |
@@ -120,7 +157,8 @@ real club members have been run yet.
 | Setup Checklist | 0 | Ticks are not saved between visits |
 | Architecture | 0 | None |
 | Navigation and layout (phone, tablet, rotation) | 0 | Bottom-bar labels shrink slightly below 360px wide |
+| Language toggle (EN / Ελληνικά), default and persistence | 0 | Greek wording not yet reviewed by a fluent speaker; first paint is English for a moment before a saved Greek choice applies; link-preview title and home-screen app description stay English |
 | Add to home screen | 0 | Not yet tried on a real iPhone or Android phone |
 
-Not yet verified by a person: screen readers on real devices, largest system text size on
+Not yet verified by a person: the Greek wording, screen readers on real devices, largest system text size on
 iOS/Android, outdoor readability, and all of section 3.

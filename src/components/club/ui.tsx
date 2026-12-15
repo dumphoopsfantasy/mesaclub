@@ -1,58 +1,99 @@
 import { Link } from "@tanstack/react-router";
 import { ClipboardList, FileText, ListChecks, Users, Workflow } from "lucide-react";
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { useEffect, type ButtonHTMLAttributes, type ReactNode } from "react";
 
+import { setLanguage, useT, type Lang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export const APP_NAME = "MesaClub";
-export const TAGLINE = "See who's inside before you head over.";
+/** The tagline and every other sentence live in src/lib/i18n (English and Greek). */
 export const CLUB_NAME = "Cultural Center Hrisohorafiton Alexander the Great";
 /** The club's Alexander the Great emblem, as used on hrisoclub.com. See README "Club icon". */
 export const CLUB_ICON_SRC = "/hrisoclub-icon.svg";
 
 const navItems = [
-  { to: "/", short: "Here", label: "Who's here", icon: Users, exact: true },
-  { to: "/admin", short: "Admin", label: "Pilot Admin", icon: ClipboardList, exact: false },
-  { to: "/consent", short: "Consent", label: "Consent", icon: FileText, exact: false },
-  { to: "/setup", short: "Setup", label: "Setup Checklist", icon: ListChecks, exact: false },
-  { to: "/architecture", short: "Plan", label: "Architecture", icon: Workflow, exact: false },
+  { to: "/", key: "here", icon: Users, exact: true },
+  { to: "/admin", key: "admin", icon: ClipboardList, exact: false },
+  { to: "/consent", key: "consent", icon: FileText, exact: false },
+  { to: "/setup", key: "setup", icon: ListChecks, exact: false },
+  { to: "/architecture", key: "architecture", icon: Workflow, exact: false },
 ] as const;
+
+/** Each language is named in itself, so it can be found by someone who reads only that one. */
+const languages: readonly { lang: Lang; text: string; name: string }[] = [
+  { lang: "en", text: "EN", name: "English" },
+  { lang: "el", text: "Ελληνικά", name: "Ελληνικά" },
+];
+
+/** EN | Ελληνικά switch shown in the top bar on every screen. The choice is kept on the device. */
+function LanguageToggle() {
+  const { lang } = useT();
+  return (
+    <div
+      role="group"
+      aria-label="Language / Γλώσσα"
+      className="ml-auto flex shrink-0 rounded-full border-2 border-navy-foreground"
+    >
+      {languages.map((option) => (
+        <button
+          key={option.lang}
+          type="button"
+          lang={option.lang}
+          aria-pressed={lang === option.lang}
+          onClick={() => setLanguage(option.lang)}
+          className="min-h-12 min-w-11 rounded-full px-2 text-[clamp(0.875rem,4.3vw,1.125rem)] font-bold aria-pressed:bg-gold aria-pressed:text-gold-foreground aria-pressed:underline aria-pressed:underline-offset-4 sm:px-4"
+        >
+          <span aria-hidden="true">{option.text}</span>
+          <span className="sr-only">{option.name}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
 
 /**
  * Navy top bar, navigation and the single <main>. Navigation sits at the bottom within thumb
  * reach on phones and moves to the side from tablet width up. Solid surfaces only.
  */
 export function AppShell({ children }: { children: ReactNode }) {
+  const { lang, t } = useT();
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   return (
     <div className="flex min-h-dvh flex-col bg-background">
       <a
         href="#content"
         className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:top-2 focus-visible:left-2 focus-visible:z-50 focus-visible:rounded-full focus-visible:bg-gold focus-visible:px-5 focus-visible:py-3 focus-visible:text-lg focus-visible:font-bold focus-visible:text-gold-foreground"
       >
-        Skip to content
+        {t.shell.skip}
       </a>
 
       <header className="on-navy border-b-4 border-gold bg-navy pt-[env(safe-area-inset-top)] text-navy-foreground">
-        <div className="flex items-center gap-3 py-3 pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))]">
+        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 py-2 pr-[max(0.5rem,env(safe-area-inset-right))] pl-[max(0.5rem,env(safe-area-inset-left))] min-[400px]:gap-x-3 min-[400px]:pr-[max(1rem,env(safe-area-inset-right))] min-[400px]:pl-[max(1rem,env(safe-area-inset-left))] sm:py-3">
           <img
             src={CLUB_ICON_SRC}
-            alt="Hrisoclub emblem: Alexander the Great in profile"
+            alt={t.shell.emblemAlt}
             width={48}
             height={48}
-            className="size-12 shrink-0"
+            className="size-[clamp(2rem,11vw,3rem)] shrink-0"
           />
           <Link
             to="/"
-            className="flex min-h-12 min-w-0 items-center text-3xl font-extrabold tracking-tight"
+            lang="en"
+            className="flex min-h-12 min-w-0 items-center text-[clamp(1.15rem,6.2vw,1.875rem)] font-extrabold tracking-tight"
           >
             {APP_NAME}
           </Link>
+          <LanguageToggle />
         </div>
       </header>
 
       <div className="flex flex-1 flex-col md:flex-row">
         <nav
-          aria-label="Main"
+          aria-label={t.shell.navLabel}
           className="on-navy fixed inset-x-0 bottom-0 z-40 border-t-4 border-gold bg-navy pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] text-navy-foreground md:static md:w-64 md:shrink-0 md:border-t-0 md:border-r-4 md:pr-0 md:pb-0"
         >
           <div className="md:sticky md:top-0 md:p-3">
@@ -69,13 +110,13 @@ export function AppShell({ children }: { children: ReactNode }) {
                     }}
                   >
                     <item.icon aria-hidden="true" className="size-7 shrink-0" />
-                    <span className="md:hidden">{item.short}</span>
-                    <span className="hidden md:inline">{item.label}</span>
+                    <span className="md:hidden">{t.shell.nav[item.key].short}</span>
+                    <span className="hidden md:inline">{t.shell.nav[item.key].label}</span>
                   </Link>
                 </li>
               ))}
             </ul>
-            <p className="hidden px-4 pt-6 text-base md:block">{TAGLINE}</p>
+            <p className="hidden px-4 pt-6 text-base md:block">{t.tagline}</p>
           </div>
         </nav>
 
@@ -104,11 +145,18 @@ export function Page({
   compact?: boolean;
   children: ReactNode;
 }) {
+  const { t } = useT();
+
+  // Browser-tab title in the selected language (the server-rendered one is English).
+  useEffect(() => {
+    document.title = t.pageTitle(title);
+  }, [t, title]);
+
   return (
     <div
       className={cn(
         "mx-auto max-w-xl px-4 md:max-w-2xl md:px-6",
-        compact ? "space-y-4 pt-4" : "space-y-5 pt-6",
+        compact ? "space-y-3 pt-3 min-[360px]:space-y-4 min-[360px]:pt-4" : "space-y-5 pt-6",
       )}
     >
       <div className="text-center">
@@ -126,20 +174,22 @@ export function Page({
 
 /** Small always-visible label that this is sample data, never a live reading. */
 export function DemoPill() {
+  const { t } = useT();
   return (
-    <span className="inline-block rounded-full bg-gold px-3 py-0.5 text-base font-extrabold tracking-wide text-gold-foreground uppercase">
-      Demo data
+    <span className="inline-block rounded-full bg-gold px-3 py-0.5 text-[clamp(0.8rem,4.2vw,1rem)] font-extrabold whitespace-nowrap text-gold-foreground uppercase min-[360px]:tracking-wide">
+      {t.demo.pill}
     </span>
   );
 }
 
 export function DemoBanner({ children }: { children: ReactNode }) {
+  const { t } = useT();
   return (
     <p
       role="note"
       className="rounded-xl bg-gold px-4 py-3 text-center text-lg text-gold-foreground"
     >
-      <strong className="font-extrabold tracking-wide uppercase">Demo data.</strong> {children}
+      <strong className="font-extrabold tracking-wide uppercase">{t.demo.strong}</strong> {children}
     </p>
   );
 }

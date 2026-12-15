@@ -1,12 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CircleAlert, CircleCheck, LoaderCircle, WifiOff } from "lucide-react";
 
-import { BigButton, Card, CLUB_NAME, DemoPill, Page, TAGLINE } from "@/components/club/ui";
+import { useEffect, useState } from "react";
+
+import { APP_NAME, BigButton, Card, CLUB_NAME, DemoPill, Page } from "@/components/club/ui";
+import { useT } from "@/lib/i18n";
 import {
   DEMO_CONTROL_IDS,
   demoControls,
   findEnrollment,
   formatTime,
+  isJustUpdated,
   isShareable,
   presenceSource,
   shownParticipants,
@@ -39,52 +43,48 @@ const statusIcon = {
   error: CircleAlert,
 } as const;
 
-const demoStates: readonly { status: PresenceStatus; label: string }[] = [
-  { status: "ok", label: "Show normal" },
-  { status: "loading", label: "Show loading" },
-  { status: "stale", label: "Show offline" },
-  { status: "error", label: "Show error" },
-];
+const demoStates: readonly PresenceStatus[] = ["ok", "loading", "stale", "error"];
 
 function Index() {
   const state = usePilotState();
+  const { t, locale } = useT();
+  const h = t.home;
   const { status } = state.presence;
   const shown = shownParticipants(state);
-  const updated = formatTime(state.presence.updatedAt);
+  const updated = formatTime(state.presence.updatedAt, locale) ?? "";
   const Icon = statusIcon[status];
 
-  const count =
-    shown.length === 0
-      ? "Nobody is here right now"
-      : shown.length === 1
-        ? "1 friend is here now"
-        : `${shown.length} friends are here now`;
+  // Re-check the clock so "Updated just now" turns into the plain time after a minute.
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 15_000);
+    return () => window.clearInterval(timer);
+  }, []);
+  const updatedText = isJustUpdated(state.presence.updatedAt, Math.max(now, Date.now()))
+    ? h.updatedJustNow
+    : h.updatedAt(updated);
 
   const headline = {
-    loading: "Checking who is here…",
-    ok: count,
-    stale: "Offline. This may be out of date",
-    error: "Could not load who is here",
+    loading: h.headline.loading,
+    ok: shown.length === 0 ? h.headline.nobody : h.headline.count(shown.length),
+    stale: h.headline.stale,
+    error: h.headline.error,
   }[status];
 
   const detail = {
-    loading: "Asking the club Wi-Fi which enrolled phones are connected. This takes a few seconds.",
-    ok:
-      shown.length === 0
-        ? `Last updated ${updated}. When a friend arrives, their name will appear here.`
-        : `Last updated ${updated}.`,
-    stale: `Last successful update: ${updated}. The club computer is not answering, so the names below are from then. This page keeps trying by itself. If it stays like this, phone the club before you head over.`,
-    error:
-      "The club computer did not answer, so there is nothing to show yet. Your phone is fine. Try again, or phone the club before you head over.",
+    loading: h.detailLoading,
+    ok: shown.length === 0 ? `${updatedText} ${h.whenEmpty}` : updatedText,
+    stale: h.detailStale(updated),
+    error: h.detailError,
   }[status];
 
-  const hereLabel = status === "stale" ? `Here at ${updated}` : "Here now";
+  const hereLabel = status === "stale" ? h.hereAt(updated) : h.hereNow;
 
   return (
-    <Page title="Who's at the Club?" compact>
-      <Card className="border-t-4 border-gold p-4 text-center">
+    <Page title={h.title} compact>
+      <Card className="border-t-4 border-gold p-3 text-center min-[360px]:p-4">
         <p className="text-lg">
-          <DemoPill /> Made-up names
+          <DemoPill /> {h.madeUp}
         </p>
         <div role="status" className="mt-2">
           <h2 className="flex items-center justify-center gap-2 text-2xl">
@@ -94,20 +94,17 @@ function Index() {
             />
             {headline}
           </h2>
-          <p className="mt-1 text-lg">{detail}</p>
+          <p className="mt-1 text-base min-[360px]:text-lg">{detail}</p>
         </div>
         {(status === "stale" || status === "error") && (
           <BigButton className="mt-4" onClick={() => presenceSource.retry()}>
-            Try again now
+            {h.retry}
           </BigButton>
         )}
       </Card>
 
       {shown.length > 0 && (
-        <ul
-          aria-label={status === "stale" ? `Here at ${updated}` : "Here now"}
-          className="space-y-3"
-        >
+        <ul aria-label={hereLabel} className="space-y-3">
           {shown.map((person) => (
             <li key={person.id}>
               <Card className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 p-4 min-[360px]:gap-4">
@@ -138,7 +135,7 @@ function Index() {
 
       {status === "ok" && (
         <p className="text-center text-lg text-muted-foreground">
-          This page updates by itself. There is nothing to press.
+          {h.automatic}
         </p>
       )}
 
@@ -149,15 +146,14 @@ function Index() {
         >
           <div className="text-center">
             <h2 id="demo-controls" className="text-2xl">
-              Demo controls
+              {h.controls.title}
             </h2>
             <p className="mt-1 text-lg">
-              For testing the prototype only. No real tracking is connected. The real page has no
-              buttons: the club Wi-Fi does this automatically.
+              {h.controls.intro}
             </p>
           </div>
 
-          <h3 className="text-xl">Simulate people</h3>
+          <h3 className="text-xl">{h.controls.people}</h3>
           <ul className="space-y-3">
             {DEMO_CONTROL_IDS.map((id) => {
               const person = state.participants.find((p) => p.id === id);
@@ -173,47 +169,48 @@ function Index() {
                     onClick={() => demoControls?.simulate(id, !present)}
                   >
                     {!canShow
-                      ? `${person.displayName} has withdrawn`
+                      ? h.controls.withdrawn(person.displayName)
                       : present
-                        ? `Simulate ${person.displayName} leaving`
-                        : `Simulate ${person.displayName} arriving`}
+                        ? h.controls.leaving(person.displayName)
+                        : h.controls.arriving(person.displayName)}
                   </BigButton>
                 </li>
               );
             })}
           </ul>
           <BigButton tone="outline" onClick={() => demoControls?.everyoneLeaves()}>
-            Simulate everyone leaving
+            {h.controls.everyoneLeaves}
           </BigButton>
 
-          <h3 className="text-xl">Simulate page states</h3>
+          <h3 className="text-xl">{h.controls.states}</h3>
           <ul className="grid gap-3 sm:grid-cols-2">
             {demoStates.map((item) => (
-              <li key={item.status}>
+              <li key={item}>
                 <BigButton
                   tone="outline"
-                  aria-pressed={status === item.status}
+                  aria-pressed={status === item}
                   className="aria-pressed:border-navy aria-pressed:bg-navy aria-pressed:text-navy-foreground"
-                  onClick={() => demoControls?.simulateStatus(item.status)}
+                  onClick={() => demoControls?.simulateStatus(item)}
                 >
-                  {item.label}
+                  {h.controls.stateLabels[item]}
                 </BigButton>
               </li>
             ))}
           </ul>
 
           <BigButton tone="gold" onClick={() => demoControls?.reset()}>
-            Reset sample data
+            {t.demo.reset}
           </BigButton>
         </section>
       )}
 
       <footer className="text-center text-base text-muted-foreground">
-        <p className="font-semibold">MesaClub. {TAGLINE}</p>
+        <p className="font-semibold">
+          {APP_NAME}. {t.tagline}
+        </p>
         <p className="mt-1">
-          Demo data: every name is made up, not a real member. Prototype for the {CLUB_NAME},
-          Worcester, Massachusetts. This list is produced automatically, not written by a person or
-          an AI. Not published. No member data is collected.
+          {h.footerBeforeClub} <span lang="en">{CLUB_NAME}</span>
+          {h.footerAfterClub}
         </p>
       </footer>
     </Page>

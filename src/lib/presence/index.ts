@@ -18,9 +18,10 @@ export function usePilotState() {
   return state;
 }
 
-export function formatTime(iso: string | null): string | null {
+/** Clock time in the given locale ("en-US" or "el-GR"); see src/lib/i18n. */
+export function formatTime(iso: string | null, locale: string): string | null {
   if (!iso) return null;
-  return new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  return new Date(iso).toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" });
 }
 
 export * from "./rules";

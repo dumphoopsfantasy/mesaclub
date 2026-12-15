@@ -37,7 +37,9 @@ use the editor.
 - Demo-only actions go through `demoControls` (null when a real source is connected); never add a real check-in action. Why: presence is automatic via Wi-Fi only.
 - No remote fonts, analytics, tracking or third-party requests; fonts are system stacks in `src/styles.css`. Why: no external data collection.
 - Colors come from tokens in `src/styles.css` (royal blue `primary`, darker `navy` for bars, `gold`, pale gray `background`, white cards with `shadow-card`); no gradients; sans-serif only; base font size is 18px and `text-xs`/`text-sm` are avoided. Why: matches hrisoclub.com and stays legible for older users.
-- App name, tagline and club name are the constants in `src/components/club/ui.tsx`; never hard-code them in a header. Why: one place to rebrand.
+- App name and club name are the constants in `src/components/club/ui.tsx` and are never translated; the tagline is in the i18n dictionaries. Why: one place to rebrand.
+- All user-visible text, including aria labels, lives in `src/lib/i18n/en.ts` and `el.ts` (same shape, enforced by `src/test/i18n.test.ts`) and is read with `useT()`; never write a sentence inline in a route or component. Dates and times are formatted with the `locale` from `useT()`. Why: every screen must work in English and Greek.
+- The language store (`src/lib/i18n/language.ts`) renders English on the server and applies the saved or browser language on the client via `useSyncExternalStore`; `AppShell` sets `<html lang>` and `Page` sets `document.title`. Route `head()` metadata stays English. Why: avoids hydration mismatches without a cookie.
 - Top bar and bottom navigation are `AppShell`, rendered once in `src/routes/__root.tsx`; routes render `<Page>` only and must fit 320px wide without horizontal scroll (stack, never tables). Why: phone-first, one-handed use with iPhone safe areas.
 - Home-screen support is manifest-only (`public/manifest.webmanifest`); no service worker. Why: offline was not requested and workers break previews.
 - The club emblem is `public/hrisoclub-icon.svg` via `CLUB_ICON_SRC`; never swap in a generic or generated icon. Why: it is the club's own mark.

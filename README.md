@@ -152,3 +152,17 @@ npm run dev
 - TypeScript
 - React
 - Tailwind CSS
+
+## Languages (English and Greek)
+
+- An "EN | Ελληνικά" toggle is in the top bar on every screen.
+- Default is English unless the browser language is Greek. The choice is kept on the device
+  (browser storage key `mesaclub.language`) and restored after a reload.
+- All text lives in `src/lib/i18n/en.ts` and `src/lib/i18n/el.ts`. The two files must have the
+  same shape; `src/test/i18n.test.ts` fails if a Greek entry is missing or left in English.
+- Not translated: MesaClub, the club name, and the sample names Pete Sadoros, Jim Bookis and
+  Val Tomessa.
+- Times and dates use the selected language (`en-US` / `el-GR`), and `<html lang>` and the
+  browser-tab title follow it.
+- The Greek has not yet been reviewed by a fluent speaker. See the Greek review checklist in
+  `UX.md`.

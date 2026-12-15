@@ -41,7 +41,7 @@ function LanguageToggle() {
           lang={option.lang}
           aria-pressed={lang === option.lang}
           onClick={() => setLanguage(option.lang)}
-          className="min-h-12 min-w-11 rounded-full px-2 text-[clamp(0.875rem,4.3vw,1.125rem)] font-bold aria-pressed:bg-gold aria-pressed:text-gold-foreground aria-pressed:underline aria-pressed:underline-offset-4 sm:px-4"
+          className="min-h-12 min-w-14 rounded-full px-3 text-lg font-extrabold tracking-wide aria-pressed:bg-gold aria-pressed:text-gold-foreground aria-pressed:underline aria-pressed:underline-offset-4 sm:px-5"
         >
           <span aria-hidden="true">{option.text}</span>
           <span className="sr-only">{option.name}</span>
@@ -83,9 +83,14 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Link
             to="/"
             lang="en"
-            className="flex min-h-12 min-w-0 items-center text-[clamp(1.15rem,6.2vw,1.875rem)] font-extrabold tracking-tight"
+            className="flex min-h-12 min-w-0 flex-col justify-center leading-none"
           >
-            {APP_NAME}
+            <span className="text-[clamp(1.35rem,6.2vw,2rem)] font-extrabold tracking-tight">
+              {APP_NAME}
+            </span>
+            <span className="mt-1 hidden text-sm font-semibold text-gold min-[430px]:block">
+              {t.tagline}
+            </span>
           </Link>
           <LanguageToggle />
         </div>
@@ -103,7 +108,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   <Link
                     to={item.to}
                     activeOptions={{ exact: item.exact }}
-                    className="flex min-h-18 flex-col items-center justify-center gap-1 px-0.5 py-2 text-[clamp(0.8rem,4.2vw,1rem)] font-semibold md:min-h-14 md:flex-row md:justify-start md:gap-3 md:rounded-xl md:px-4 md:text-lg"
+                    className="flex min-h-18 flex-col items-center justify-center gap-1 px-0.5 py-2 text-[clamp(0.85rem,4.2vw,1.05rem)] font-bold md:min-h-14 md:flex-row md:justify-start md:gap-3 md:rounded-xl md:px-4 md:text-lg"
                     activeProps={{
                       className: "bg-gold text-gold-foreground",
                       "aria-current": "page",
@@ -161,10 +166,14 @@ export function Page({
     >
       <div className="text-center">
         <h1
-          className={cn("leading-tight", compact ? "text-2xl sm:text-3xl" : "text-3xl sm:text-4xl")}
+          className={cn(
+            "leading-tight font-extrabold text-primary",
+            compact ? "text-3xl sm:text-4xl" : "text-3xl sm:text-4xl",
+          )}
         >
           {title}
         </h1>
+        <div aria-hidden="true" className="mx-auto mt-2 h-1.5 w-20 rounded-full bg-gold" />
         {intro && <div className="mt-2 text-xl text-muted-foreground">{intro}</div>}
       </div>
       {children}
@@ -195,7 +204,11 @@ export function DemoBanner({ children }: { children: ReactNode }) {
 }
 
 export function Card({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cn("rounded-2xl bg-card p-5 shadow-card", className)}>{children}</div>;
+  return (
+    <div className={cn("rounded-3xl border border-border bg-card p-5 shadow-card", className)}>
+      {children}
+    </div>
+  );
 }
 
 type BigButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {

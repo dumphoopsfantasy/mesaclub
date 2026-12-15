@@ -82,19 +82,23 @@ function Index() {
 
   return (
     <Page title={h.title} compact>
-      <Card className="border-t-4 border-gold p-3 text-center min-[360px]:p-4">
-        <p className="text-lg">
+      <Card className="border-0 bg-navy p-5 text-center text-navy-foreground shadow-card min-[360px]:p-6">
+        <p className="flex flex-wrap items-center justify-center gap-2 text-base font-semibold min-[360px]:text-lg">
           <DemoPill /> {h.madeUp}
         </p>
-        <div role="status" className="mt-2">
-          <h2 className="flex items-center justify-center gap-2 text-2xl">
-            <Icon
-              aria-hidden="true"
-              className={`size-7 shrink-0 ${status === "loading" ? "animate-spin" : ""}`}
-            />
+        <div role="status" className="mt-4">
+          <span
+            aria-hidden="true"
+            className="mx-auto flex size-14 items-center justify-center rounded-full bg-gold text-gold-foreground ring-4 ring-navy-foreground/20"
+          >
+            <Icon className={`size-8 shrink-0 ${status === "loading" ? "animate-spin" : ""}`} />
+          </span>
+          <h2 className="mt-3 text-4xl leading-tight font-extrabold min-[360px]:text-5xl">
             {headline}
           </h2>
-          <p className="mt-1 text-base min-[360px]:text-lg">{detail}</p>
+          <p className="mx-auto mt-2 max-w-md text-lg font-semibold text-navy-foreground/90 min-[360px]:text-xl">
+            {detail}
+          </p>
         </div>
         {(status === "stale" || status === "error") && (
           <BigButton className="mt-4" onClick={() => presenceSource.retry()}>
@@ -107,7 +111,7 @@ function Index() {
         <ul aria-label={hereLabel} className="space-y-3">
           {shown.map((person) => (
             <li key={person.id}>
-              <Card className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 p-4 min-[360px]:gap-4">
+              <Card className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 border-l-8 border-l-gold p-4 min-[360px]:gap-4 min-[360px]:p-5">
                 <span
                   aria-hidden="true"
                   className="flex size-16 shrink-0 items-center justify-center rounded-full bg-primary text-2xl font-extrabold min-[360px]:size-20 min-[360px]:text-3xl text-primary-foreground ring-4 ring-gold"
@@ -142,7 +146,7 @@ function Index() {
       {demoControls && (
         <section
           aria-labelledby="demo-controls"
-          className="space-y-4 rounded-2xl border-2 border-dashed border-primary bg-gold-soft p-5"
+          className="space-y-4 rounded-3xl border-2 border-dashed border-primary bg-gold-soft p-5 shadow-card"
         >
           <div className="text-center">
             <h2 id="demo-controls" className="text-2xl">

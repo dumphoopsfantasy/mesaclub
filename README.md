@@ -17,6 +17,8 @@ right now.
 - No map, no location outside the club, no cameras, no camera footage and no AI camera scanning.
 - Slack remains council-only and separate.
 - Free software, no monthly subscription for the real pilot.
+- Phase 1 is opt-in Wi-Fi presence only: no AI chat or agent actions and no general member
+  tracking. The list is automatic and is never presented as written by a person.
 - No real member data, authentication, analytics, tracking pixels, remote fonts or other
   external requests in this prototype.
 
@@ -63,6 +65,12 @@ Phone-first: navy top bar, bottom navigation within thumb reach, iPhone safe-are
 18px base type and 56px+ touch targets. `public/manifest.webmanifest` lets a phone add
 MesaClub to the home screen. There is no service worker and no offline mode.
 
+## UX rules
+
+`UX.md` holds the UX rules, the visual identity, the real-user testing checklist for older
+club regulars, and the per-flow tracker of blocking usability/accessibility issues (target:
+zero). Read it before changing any screen.
+
 ## Screens
 
 | Path | Screen |
@@ -86,7 +94,8 @@ Never replace them with real member names in this prototype.
   never carry or link to household, dues or membership records.
 - `Enrollment` — admin-only: `consent` (`signed | pending | withdrawn`), `phoneEnrolled`,
   `pageAccess`, `lastSeenAt` (troubleshooting only, never shown to participants).
-- `PresenceSnapshot` — `presentIds`, `updatedAt`, `source` (`demo | club-computer`).
+- `PresenceSnapshot` — `status` (`loading | ok | stale | error`), `presentIds`, `updatedAt`
+  (last successful reading), `source` (`demo | club-computer`).
 
 Phone MAC addresses are not part of this model; in the real pilot they stay on the presence
 computer, which maps them to pilot IDs before anything leaves the club.

@@ -55,3 +55,32 @@ export function withdraw(state: PilotState, id: ParticipantId, nowIso: string): 
     },
   };
 }
+
+/** Names the page may show: none while loading or after a failed load, never a guess. */
+export function shownParticipants(state: PilotState): Participant[] {
+  const { status } = state.presence;
+  return status === "loading" || status === "error" ? [] : whoIsHere(state);
+}
+
+/** Turns off page access only. Consent and phone enrollment are left as they are. */
+export function revokePageAccess(state: PilotState, id: ParticipantId): PilotState {
+  return {
+    ...state,
+    enrollments: state.enrollments.map((e) =>
+      e.participantId === id ? { ...e, pageAccess: false } : e,
+    ),
+  };
+}
+
+/** Deletes the participant from the pilot list entirely, including current presence. */
+export function removeParticipant(state: PilotState, id: ParticipantId): PilotState {
+  return {
+    ...state,
+    participants: state.participants.filter((p) => p.id !== id),
+    enrollments: state.enrollments.filter((e) => e.participantId !== id),
+    presence: {
+      ...state.presence,
+      presentIds: state.presence.presentIds.filter((p) => p !== id),
+    },
+  };
+}

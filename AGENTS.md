@@ -42,3 +42,8 @@ use the editor.
 - Home-screen support is manifest-only (`public/manifest.webmanifest`); no service worker. Why: offline was not requested and workers break previews.
 - The club emblem is `public/hrisoclub-icon.svg` via `CLUB_ICON_SRC`; never swap in a generic or generated icon. Why: it is the club's own mark.
 - Shared page frame and controls live in `src/components/club/ui.tsx`. Why: one place for large-type, large-target styling.
+- `UX.md` is the source of truth for UX rules, visual identity and the usability issue tracker; update its tracker when a flow changes. Why: blocking issues per flow must stay at zero.
+- The home screen answers first: status card (demo label, who is here, last updated) then names; no hero or intro above it. Why: the answer must be visible without scrolling.
+- Every presence status (`loading | ok | stale | error`) has specific text; names are chosen by `shownParticipants()` and stale names are labeled with their time, never "Here now". Why: an out-of-date list must not look current.
+- Pilot Admin actions (`revoke`, `withdraw`, `remove`) go through the one confirmation dialog in `src/routes/admin.tsx`: the title and confirm button name the person and action, Cancel is always present, and a result card with demo undo follows. Why: no destructive action by accident.
+- One `<main>` lives in `AppShell`; routes never render their own. Surfaces are solid (no backdrop blur or see-through cards); the only alpha is the dialog `--overlay`. Preference media queries (contrast, transparency, motion) live in `src/styles.css`. Why: WCAG 2.2 AA and readability.

@@ -1,4 +1,4 @@
-import type { ParticipantId, PilotState } from "./types";
+import type { ParticipantId, PilotState, PresenceStatus } from "./types";
 
 /**
  * The one seam between the screens and wherever presence comes from.
@@ -16,13 +16,23 @@ export interface PresenceSource {
   subscribe(listener: () => void): () => void;
   /** Begin reading (demo: stamp the first reading; real: start polling). */
   start(): void;
-  /** Pilot admin: withdraw a participant and remove phone and page access. */
+  /** Ask for a fresh reading now (the page also retries by itself). */
+  retry(): void;
+  /** Pilot admin: record a withdrawal and remove phone and page access. */
   withdraw(id: ParticipantId): void;
+  /** Pilot admin: turn off page access only. */
+  revokePageAccess(id: ParticipantId): void;
+  /** Pilot admin: delete the participant from the pilot list. */
+  remove(id: ParticipantId): void;
 }
 
 /** Only the demo source can fake arrivals. The real page has no such action. */
 export interface DemoControls {
   simulate(id: ParticipantId, present: boolean): void;
   everyoneLeaves(): void;
+  /** Show the loading, offline (stale) or error state for testing. */
+  simulateStatus(status: PresenceStatus): void;
+  /** Put back the roster as it was before the last admin action. */
+  undoAdminAction(): void;
   reset(): void;
 }

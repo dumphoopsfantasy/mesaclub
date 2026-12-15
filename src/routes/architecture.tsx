@@ -62,12 +62,12 @@ function ArchitecturePage() {
               <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground ring-4 ring-gold">
                 <step.icon aria-hidden="true" className="size-8" />
               </span>
-              <span className="min-w-0">
-                <span className="block text-2xl leading-snug font-extrabold text-primary">
+              <div className="min-w-0">
+                <h2 className="text-2xl leading-snug">
                   {index + 1}. {step.title}
-                </span>
-                <span className="mt-1 block text-lg">{step.text}</span>
-              </span>
+                </h2>
+                <p className="mt-1 text-lg">{step.text}</p>
+              </div>
             </div>
           </li>
         ))}
@@ -148,6 +148,8 @@ function ArchitecturePage() {
             "Current presence only. No alerts, no history for participants.",
             "No map, no location outside the club, no cameras or AI scanning.",
             "Slack stays council-only and separate.",
+            "Phase 1 is opt-in Wi-Fi presence only: no AI camera scanning, no AI chat or agent actions, no general member tracking.",
+            "The list is produced automatically by the club Wi-Fi. It is never presented as written by a person.",
             "Free software, no monthly subscription.",
           ]}
         />

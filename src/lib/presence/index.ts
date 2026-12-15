@@ -25,4 +25,5 @@ export function formatTime(iso: string | null): string | null {
 
 export * from "./rules";
 export * from "./types";
+export type { DemoControls, PresenceSource } from "./source";
 export { DEMO_CONTROL_IDS } from "./sample-data";

@@ -28,10 +28,17 @@ export interface Enrollment {
   lastSeenAt: string | null;
 }
 
+/**
+ * loading: no reading yet. ok: reading is current. stale: the club cannot be reached, the
+ * last successful reading is still shown. error: no reading could be loaded at all.
+ */
+export type PresenceStatus = "loading" | "ok" | "stale" | "error";
+
 /** The only thing the participant page needs: who is here at this moment. */
 export interface PresenceSnapshot {
+  status: PresenceStatus;
   presentIds: readonly ParticipantId[];
-  /** ISO time of the last reading, or null before the first one. */
+  /** ISO time of the last successful reading, or null before the first one. */
   updatedAt: string | null;
   source: "demo" | "club-computer";
 }

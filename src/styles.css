@@ -73,6 +73,7 @@
   --color-gold: var(--gold);
   --color-gold-foreground: var(--gold-foreground);
   --color-gold-soft: var(--gold-soft);
+  --color-overlay: var(--overlay);
   --color-navy: var(--navy);
   --color-navy-foreground: var(--navy-foreground);
   --shadow-card: var(--shadow-card);
@@ -107,6 +108,7 @@
   --border: oklch(0.872 0.009 258.3);
   --input: oklch(0.6 0.03 262);
   --ring: oklch(0.422 0.157 260);
+  --overlay: oklch(0.2 0.08 260 / 85%);
   --shadow-card: 0 1px 2px oklch(0.278 0.03 256.8 / 8%), 0 6px 16px oklch(0.278 0.03 256.8 / 8%);
   --chart-1: oklch(0.422 0.157 260);
   --chart-2: oklch(0.861 0.173 91.9);
@@ -159,6 +161,36 @@
   --sidebar-ring: oklch(0.551 0.027 264.364);
 }
 
+/* User preferences: more contrast, less transparency, less motion. */
+@media (prefers-contrast: more) {
+  :root {
+    --foreground: oklch(0.15 0.02 257);
+    --card-foreground: oklch(0.15 0.02 257);
+    --muted-foreground: oklch(0.2 0.03 257);
+    --primary: oklch(0.335 0.122 260.3);
+    --navy: oklch(0.25 0.1 260);
+    --border: oklch(0.3 0.03 257);
+    --shadow-card: 0 0 0 2px oklch(0.15 0.02 257);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --overlay: oklch(0.2 0.08 260);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
@@ -189,8 +221,14 @@
     text-wrap: balance;
   }
 
+  /* Royal blue on light surfaces; inside the navy bars the ring follows the text colour. */
   :focus-visible {
-    outline: 3px solid var(--color-gold);
+    outline: 3px solid var(--color-primary);
     outline-offset: 3px;
+  }
+
+  .on-navy :focus-visible {
+    outline-color: currentColor;
+    outline-offset: -5px;
   }
 }

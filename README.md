@@ -155,7 +155,7 @@ npm run dev
 
 ## Languages (English and Greek)
 
-- An "EN | Ελληνικά" toggle is in the top bar on every screen.
+- An "EN | ΕΛ" toggle is in the top bar on every screen.
 - Default is English unless the browser language is Greek. The choice is kept on the device
   (browser storage key `mesaclub.language`) and restored after a reload.
 - All text lives in `src/lib/i18n/en.ts` and `src/lib/i18n/el.ts`. The two files must have the

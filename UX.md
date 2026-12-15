@@ -43,7 +43,7 @@ Sample data only. Not published.
    which becomes solid when the phone asks for reduced transparency.
 8. **Keep this file current**, including the tracker in section 4.
 9. **Bilingual.** Every screen works fully in English and Greek.
-   - Toggle: "EN | Ελληνικά" sits in the top bar on every screen, on one row with the emblem
+   - Toggle: "EN | ΕΛ" sits in the top bar on every screen, on one row with the emblem
      and the MesaClub wordmark down to 320px wide. Each button is at least 44px tall and wide,
      is named in its own language ("English", "Ελληνικά"), and the selected one is gold,
      underlined and announced as pressed.

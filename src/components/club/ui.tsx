@@ -19,13 +19,13 @@ const navItems = [
   { to: "/architecture", key: "architecture", icon: Workflow, exact: false },
 ] as const;
 
-/** Each language is named in itself, so it can be found by someone who reads only that one. */
+/** Short visible labels, with each language's full name kept for screen readers. */
 const languages: readonly { lang: Lang; text: string; name: string }[] = [
   { lang: "en", text: "EN", name: "English" },
-  { lang: "el", text: "Ελληνικά", name: "Ελληνικά" },
+  { lang: "el", text: "ΕΛ", name: "Ελληνικά" },
 ];
 
-/** EN | Ελληνικά switch shown in the top bar on every screen. The choice is kept on the device. */
+/** EN | ΕΛ switch shown in the top bar on every screen. The choice is kept on the device. */
 function LanguageToggle() {
   const { lang } = useT();
   return (

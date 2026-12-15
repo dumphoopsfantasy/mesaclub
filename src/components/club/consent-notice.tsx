@@ -47,6 +47,10 @@ const copy = {
         text: "No system is perfect. A phone left at the club may make it appear that you are present. A phone that is off, not joined to the designated network, or using a changed private Wi-Fi address may make it appear that you are not present.",
       },
       {
+        title: "Age verification: 18 and older only",
+        text: "MesaClub is for adults 18 years or older only. Before enrollment, a council representative verifies age from the signed form date of birth and by viewing a government-issued ID or other reliable proof of age. The club records only that age was verified, who verified it, and the ID type viewed. The club does not copy the ID and does not record the ID number. If age cannot be verified, the person is not enrolled.",
+      },
+      {
         title: "Voluntary participation and withdrawal",
         text: "Participation is voluntary and adults-only. Do not enroll a minor's phone. You may withdraw at any time by contacting the MesaClub contact named on the signed form. After withdrawal, the club will remove your enrolled device and stop showing your name in MesaClub. Withdrawal does not affect your club membership, dues, voting rights, or access to club programs.",
       },
@@ -99,6 +103,10 @@ const copy = {
       {
         title: "Όρια",
         text: "Κανένα σύστημα δεν είναι τέλειο. Ένα τηλέφωνο που μένει στον σύλλογο μπορεί να κάνει να φαίνεται ότι είστε παρόντες. Ένα τηλέφωνο που είναι κλειστό, δεν έχει συνδεθεί στο ειδικό δίκτυο ή χρησιμοποιεί αλλαγμένη ιδιωτική διεύθυνση Wi-Fi μπορεί να κάνει να φαίνεται ότι δεν είστε παρόντες.",
+      },
+      {
+        title: "Επαλήθευση ηλικίας: μόνο 18 ετών και άνω",
+        text: "Το MesaClub είναι μόνο για ενήλικες 18 ετών και άνω. Πριν τη δήλωση, εκπρόσωπος του συμβουλίου επαληθεύει την ηλικία από την ημερομηνία γέννησης στην υπογεγραμμένη φόρμα και βλέποντας κρατική ταυτότητα ή άλλη αξιόπιστη απόδειξη ηλικίας. Ο σύλλογος καταγράφει μόνο ότι επαληθεύτηκε η ηλικία, ποιος την επαλήθευσε και το είδος ταυτότητας που είδαν. Ο σύλλογος δεν αντιγράφει την ταυτότητα και δεν καταγράφει τον αριθμό της. Αν η ηλικία δεν μπορεί να επαληθευτεί, το άτομο δεν δηλώνεται.",
       },
       {
         title: "Εθελοντική συμμετοχή και απόσυρση",

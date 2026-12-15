@@ -73,9 +73,16 @@ MesaClub to the home screen. There is no service worker and no offline mode.
 | `/setup` | Setup Checklist |
 | `/architecture` | Architecture, false-present/false-absent cases, boundaries |
 
+## Sample names
+
+All names are fictional and labeled as demo data in the app: Pete Sadoros, Jim Bookis and Val
+Tomessa (the three with demo controls), plus Maria A. and Costas V. in the roster. Jim Bookis
+is a nod to *tsimbouki* and Val Tomessa to *val' to mesa* ("put it inside"), fitting MesaClub.
+Never replace them with real member names in this prototype.
+
 ## Data model (`src/lib/presence/types.ts`)
 
-- `Participant` — `id`, `firstName`, `initials`. The only identity the page knows. It must
+- `Participant` — `id`, `displayName` (first name in the real pilot), `initials`. The only identity the page knows. It must
   never carry or link to household, dues or membership records.
 - `Enrollment` — admin-only: `consent` (`signed | pending | withdrawn`), `phoneEnrolled`,
   `pageAccess`, `lastSeenAt` (troubleshooting only, never shown to participants).

@@ -1,7 +1,7 @@
 /**
  * Presence pilot data model.
  *
- * Participant identity here is deliberately minimal (a pilot id, a first name and
+ * Participant identity here is deliberately minimal (a pilot id, a display name and
  * initials). It must never carry or link to household, dues or membership records.
  */
 export type ParticipantId = string;
@@ -9,7 +9,8 @@ export type ParticipantId = string;
 /** What other participants are allowed to see about someone. */
 export interface Participant {
   id: ParticipantId;
-  firstName: string;
+  /** The name shown on the page. First name in the real pilot; sample data uses full made-up names. */
+  displayName: string;
   initials: string;
 }
 

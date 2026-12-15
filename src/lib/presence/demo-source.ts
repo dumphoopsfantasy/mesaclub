@@ -20,7 +20,7 @@ function firstReading(base: PilotState): PilotState {
   return {
     ...base,
     enrollments: base.enrollments.map((e) =>
-      e.participantId === "tom" ? { ...e, lastSeenAt: fortyMinutesAgo } : e,
+      e.participantId === "val" ? { ...e, lastSeenAt: fortyMinutesAgo } : e,
     ),
     presence: { ...base.presence, updatedAt: now() },
   };

@@ -43,7 +43,7 @@ function Index() {
       title="Who's at the Club?"
       intro={<p>{TAGLINE}</p>}
     >
-      <DemoBanner>Sample names only.</DemoBanner>
+      <DemoBanner>Made-up names, not real members.</DemoBanner>
 
       <section aria-live="polite" aria-label="Here now" className="space-y-3">
         {here.length === 0 ? (
@@ -69,10 +69,10 @@ function Index() {
                       {person.initials}
                     </span>
                     <span className="min-w-0">
-                      <span className="block truncate text-4xl font-extrabold text-primary">
-                        {person.firstName}
+                      <span className="block text-3xl leading-tight font-extrabold text-primary">
+                        {person.displayName}
                       </span>
-                      <span className="mt-1 inline-flex items-center gap-2 rounded-full bg-gold px-4 py-1 text-xl font-bold text-gold-foreground">
+                      <span className="mt-1.5 inline-flex items-center gap-2 rounded-full bg-gold px-4 py-1 text-xl font-bold text-gold-foreground">
                         <span aria-hidden="true" className="size-3 rounded-full bg-primary" />
                         Here now
                       </span>
@@ -120,10 +120,10 @@ function Index() {
                     onClick={() => demoControls?.simulate(id, !present)}
                   >
                     {!canShow
-                      ? `${person.firstName} has withdrawn`
+                      ? `${person.displayName} has withdrawn`
                       : present
-                        ? `Simulate ${person.firstName} leaving`
-                        : `Simulate ${person.firstName} arriving`}
+                        ? `Simulate ${person.displayName} leaving`
+                        : `Simulate ${person.displayName} arriving`}
                   </BigButton>
                 </li>
               );

@@ -33,7 +33,7 @@ use the editor.
 
 - Screens read presence only through `PresenceSource` (`src/lib/presence/source.ts`) via `usePilotState()`; never import sample data into a route. Why: the demo source will be replaced by an authenticated feed pushed outbound by the club presence collector (no inbound ports at the club).
 - Pilot rules (who may be shown, withdrawal) live as pure functions in `src/lib/presence/rules.ts` with tests in `src/test/presence-rules.test.ts`. Why: they encode consent boundaries and must stay verifiable.
-- `Participant` holds only pilot id, first name and initials; never add or join household, dues or membership fields. Why: identity must stay separate from club records.
+- `Participant` holds only pilot id, display name (first name in the real pilot) and initials; never add or join household, dues or membership fields. Why: identity must stay separate from club records.
 - Demo-only actions go through `demoControls` (null when a real source is connected); never add a real check-in action. Why: presence is automatic via Wi-Fi only.
 - No remote fonts, analytics, tracking or third-party requests; fonts are system stacks in `src/styles.css`. Why: no external data collection.
 - Colors come from tokens in `src/styles.css` (royal blue `primary`, darker `navy` for bars, `gold`, pale gray `background`, white cards with `shadow-card`); no gradients; sans-serif only; base font size is 18px and `text-xs`/`text-sm` are avoided. Why: matches hrisoclub.com and stays legible for older users.

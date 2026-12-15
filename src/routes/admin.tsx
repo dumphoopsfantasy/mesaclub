@@ -72,7 +72,7 @@ function AdminPage() {
       intro="The short list a council volunteer would keep for the pilot: who agreed, whose phone is set up, and who can open the page."
     >
       <DemoBanner>
-        Made-up people. No real tracking is connected, and nothing you do here is saved.
+        Made-up names, not real members. No real tracking is connected, and nothing you do here is saved.
       </DemoBanner>
 
       <ul className="space-y-4">
@@ -82,7 +82,7 @@ function AdminPage() {
           return (
             <li key={entry.participantId} className="rounded-2xl bg-card p-5 shadow-card">
               <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
-                <h2 className="truncate text-3xl">{entry.rosterName}</h2>
+                <h2 className="text-3xl leading-tight">{entry.rosterName}</h2>
                 <span className="rounded-full bg-gold px-3 py-0.5 text-base font-bold text-gold-foreground uppercase">
                   Sample
                 </span>

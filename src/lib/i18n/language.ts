@@ -5,15 +5,15 @@ export type Lang = "en" | "el";
 /** Locale used for dates and times in each language. */
 export const LOCALES: Record<Lang, string> = { en: "en-US", el: "el-GR" };
 
-export const LANGUAGE_STORAGE_KEY = "mesaclub.language";
+export const LANGUAGE_STORAGE_KEY = "mesaclub.language.v2";
 
 /**
- * A saved choice always wins. Without one, English is the default unless the browser's
- * own language is Greek.
+ * Demo starts in English. A saved choice after that wins; browser language does not
+ * switch the demo into Greek on first load.
  */
-export function pickLanguage(saved: string | null, browserLanguage: string | null): Lang {
+export function pickLanguage(saved: string | null, _browserLanguage: string | null): Lang {
   if (saved === "en" || saved === "el") return saved;
-  return browserLanguage?.toLowerCase().startsWith("el") ? "el" : "en";
+  return "en";
 }
 
 let current: Lang | null = null;
@@ -25,7 +25,7 @@ function readClient(): Lang {
   try {
     saved = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
   } catch {
-    // Storage can be blocked (private mode); fall back to the browser language.
+    // Storage can be blocked (private mode); fall back to English.
   }
   current = pickLanguage(saved, window.navigator.language);
   return current;
@@ -46,7 +46,7 @@ function subscribe(listener: () => void) {
   return () => listeners.delete(listener);
 }
 
-/** The server always renders English; the saved or browser language applies once hydrated. */
+/** The server always renders English; a saved language choice applies once hydrated. */
 export function useLanguage(): Lang {
   return useSyncExternalStore(subscribe, readClient, () => "en");
 }

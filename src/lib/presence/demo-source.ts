@@ -29,16 +29,7 @@ function withStatus(base: PilotState, status: PresenceStatus): PilotState {
 }
 
 function firstReading(base: PilotState): PilotState {
-  const fortyMinutesAgo = new Date(Date.now() - 40 * 60_000).toISOString();
-  return withStatus(
-    {
-      ...base,
-      enrollments: base.enrollments.map((e) =>
-        e.participantId === "val" ? { ...e, lastSeenAt: fortyMinutesAgo } : e,
-      ),
-    },
-    "ok",
-  );
+  return withStatus(base, "ok");
 }
 
 function adminAction(next: PilotState) {

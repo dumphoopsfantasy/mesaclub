@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CircleAlert, CircleCheck, LoaderCircle, WifiOff } from "lucide-react";
+import { CircleAlert, CircleCheck, Flame, LoaderCircle, WifiOff } from "lucide-react";
 
 import { useEffect, useRef, useState, type TouchEvent } from "react";
 
@@ -155,8 +155,18 @@ function Index() {
           >
             <Icon className={`size-5 shrink-0 ${status === "loading" ? "animate-spin" : ""}`} />
           </span>
-          <h2 className="mt-2 text-2xl leading-tight font-extrabold text-navy-foreground">
-            {headline}
+          <h2 className="mt-2 flex flex-wrap items-center justify-center gap-2 text-2xl leading-tight font-extrabold text-navy-foreground">
+            <span>{headline}</span>
+            {status === "ok" && shown.length >= 8 && (
+              <span
+                role="img"
+                aria-label={lang === "el" ? "Πολύς κόσμος" : "Busy night"}
+                title={lang === "el" ? "Πολύς κόσμος" : "Busy night"}
+                className="inline-flex size-9 items-center justify-center rounded-full bg-gold text-gold-foreground ring-4 ring-navy-foreground/20"
+              >
+                <Flame aria-hidden="true" className="size-5" />
+              </span>
+            )}
           </h2>
           <p className="mx-auto mt-1 max-w-md text-sm font-semibold text-navy-foreground/90 min-[360px]:text-base">
             {detail}

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { ConsentNotice } from "@/components/club/consent-notice";
 import { BulletList, DemoBanner, Page, Section } from "@/components/club/ui";
 import { useT } from "@/lib/i18n";
 
@@ -48,6 +49,8 @@ function ConsentPage() {
         <p>{c.changeText}</p>
         <BulletList items={c.change} />
       </Section>
+
+      <ConsentNotice />
 
       <section className="rounded-3xl border border-t-8 border-border border-t-gold bg-card p-5 shadow-card sm:p-6">
         <h2 className="text-2xl">{c.signTitle}</h2>

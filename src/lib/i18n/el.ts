@@ -67,6 +67,7 @@ export const el: Messages = {
       withdrawn: (name) => `${name}: έχει αποχωρήσει`,
       leaving: (name) => `Δοκιμή αναχώρησης: ${name}`,
       arriving: (name) => `Δοκιμή άφιξης: ${name}`,
+      everyoneArrives: "Δοκιμή: είναι όλοι εδώ",
       everyoneLeaves: "Δοκιμή: φεύγουν όλοι",
       states: "Δοκιμή καταστάσεων σελίδας",
       stateLabels: {

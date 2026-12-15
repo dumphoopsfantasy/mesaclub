@@ -254,6 +254,9 @@ function Index() {
               );
             })}
           </ul>
+          <BigButton tone="gold" onClick={() => demoControls?.everyoneArrives()}>
+            {h.controls.everyoneArrives}
+          </BigButton>
           <BigButton tone="outline" onClick={() => demoControls?.everyoneLeaves()}>
             {h.controls.everyoneLeaves}
           </BigButton>

@@ -1,5 +1,5 @@
 import { removeParticipant, revokePageAccess, setPresent, withdraw } from "./rules";
-import { sampleState } from "./sample-data";
+import { DEMO_CONTROL_IDS, sampleState } from "./sample-data";
 import type { DemoControls, PresenceSource } from "./source";
 import type { PilotState, PresenceStatus } from "./types";
 
@@ -68,6 +68,16 @@ export const demoSource: PresenceSource & DemoControls = {
   simulate(id, present) {
     clearTimeout(retryTimer);
     update(withStatus(setPresent(state, id, present, now()), "ok"));
+  },
+  everyoneArrives() {
+    clearTimeout(retryTimer);
+    const at = now();
+    update(
+      withStatus(
+        DEMO_CONTROL_IDS.reduce((s, id) => setPresent(s, id, true, at), state),
+        "ok",
+      ),
+    );
   },
   everyoneLeaves() {
     clearTimeout(retryTimer);

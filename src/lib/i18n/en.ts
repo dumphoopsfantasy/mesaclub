@@ -63,6 +63,7 @@ export const en = {
       withdrawn: (name: string) => `${name} has withdrawn`,
       leaving: (name: string) => `Simulate ${name} leaving`,
       arriving: (name: string) => `Simulate ${name} arriving`,
+      everyoneArrives: "Simulate everyone there",
       everyoneLeaves: "Simulate everyone leaving",
       states: "Simulate page states",
       stateLabels: {

@@ -29,6 +29,7 @@ export interface PresenceSource {
 /** Only the demo source can fake arrivals. The real page has no such action. */
 export interface DemoControls {
   simulate(id: ParticipantId, present: boolean): void;
+  everyoneArrives(): void;
   everyoneLeaves(): void;
   /** Show the loading, offline (stale) or error state for testing. */
   simulateStatus(status: PresenceStatus): void;

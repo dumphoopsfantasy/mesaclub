@@ -49,7 +49,7 @@ function ConsentPage() {
         <BulletList items={c.change} />
       </Section>
 
-      <section className="rounded-2xl border-t-8 border-gold bg-card p-5 shadow-card">
+      <section className="rounded-3xl border border-t-8 border-border border-t-gold bg-card p-5 shadow-card sm:p-6">
         <h2 className="text-2xl">{c.signTitle}</h2>
         <p className="mt-3 text-lg">{c.signText}</p>
         <dl className="mt-4 space-y-6 text-lg">

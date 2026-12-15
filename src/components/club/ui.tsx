@@ -88,7 +88,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <span className="text-[clamp(1.35rem,6.2vw,2rem)] font-extrabold tracking-tight">
               {APP_NAME}
             </span>
-            <span className="mt-1 hidden text-sm font-semibold text-gold min-[430px]:block">
+            <span className="mt-1 hidden text-base font-semibold text-gold min-[430px]:block">
               {t.tagline}
             </span>
           </Link>
@@ -121,7 +121,6 @@ export function AppShell({ children }: { children: ReactNode }) {
                 </li>
               ))}
             </ul>
-            <p className="hidden px-4 pt-6 text-base md:block">{t.tagline}</p>
           </div>
         </nav>
 
@@ -160,7 +159,7 @@ export function Page({
   return (
     <div
       className={cn(
-        "mx-auto max-w-xl px-4 md:max-w-2xl md:px-6",
+        "mx-auto max-w-xl px-4 md:max-w-2xl md:px-6 md:pt-4",
         compact ? "space-y-3 pt-3 min-[360px]:space-y-4 min-[360px]:pt-4" : "space-y-5 pt-6",
       )}
     >
@@ -196,7 +195,7 @@ export function DemoBanner({ children }: { children: ReactNode }) {
   return (
     <p
       role="note"
-      className="rounded-xl bg-gold px-4 py-3 text-center text-lg text-gold-foreground"
+      className="rounded-2xl bg-gold px-4 py-3 text-center text-lg text-gold-foreground shadow-card"
     >
       <strong className="font-extrabold tracking-wide uppercase">{t.demo.strong}</strong> {children}
     </p>
@@ -227,7 +226,7 @@ export function BigButton({
       className={cn(
         "inline-flex min-h-14 w-full items-center justify-center rounded-full border-2 px-6 py-3 text-center text-lg leading-snug font-bold shadow-card transition-colors disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none",
         tone === "primary" &&
-          "border-primary bg-primary text-primary-foreground hover:border-navy hover:bg-navy",
+          "border-primary bg-primary text-primary-foreground hover:border-navy hover:bg-navy hover:text-navy-foreground",
         tone === "gold" && "border-gold bg-gold text-gold-foreground hover:border-navy",
         tone === "outline" && "border-primary bg-card text-primary hover:bg-secondary",
         tone === "dangerSolid" &&
@@ -243,9 +242,9 @@ export function BigButton({
 
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="rounded-2xl bg-card p-5 shadow-card">
-      <h2 className="text-2xl">{title}</h2>
-      <div className="mt-3 space-y-3 text-lg">{children}</div>
+    <section className="rounded-3xl border border-border bg-card p-5 shadow-card sm:p-6">
+      <h2 className="border-l-8 border-gold pl-3 text-2xl leading-snug">{title}</h2>
+      <div className="mt-4 space-y-3 text-lg">{children}</div>
     </section>
   );
 }

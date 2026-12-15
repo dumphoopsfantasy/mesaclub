@@ -9,7 +9,8 @@
 @source "../src";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+/* Dark follows the phone or computer setting; there is no in-app switch and no .dark class. */
+@custom-variant dark (@media (prefers-color-scheme: dark));
 
 /*
  * Design system definition.
@@ -82,6 +83,7 @@
 }
 
 :root {
+  color-scheme: light dark;
   /* Matches hrisoclub.com: royal blue (#0E47A1), bright gold, pale gray page, white cards. No gradients. */
   --radius: 1rem;
   --background: oklch(0.967 0.003 264.5);
@@ -125,42 +127,6 @@
   --sidebar-ring: oklch(0.422 0.157 260);
 }
 
-.dark {
-  color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
-}
-
 /* User preferences: more contrast, less transparency, less motion. */
 @media (prefers-contrast: more) {
   :root {
@@ -177,6 +143,69 @@
 @media (prefers-reduced-transparency: reduce) {
   :root {
     --overlay: oklch(0.2 0.08 260);
+  }
+}
+
+/*
+ * Dark look, used when the device asks for it. Same identity: navy bars, gold accents, solid
+ * surfaces. Headlines and buttons switch to a light royal blue with dark ink text so they keep
+ * their contrast on the dark cards.
+ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: oklch(0.17 0.03 260);
+    --foreground: oklch(0.95 0.01 260);
+    --card: oklch(0.235 0.04 260);
+    --card-foreground: oklch(0.95 0.01 260);
+    --popover: oklch(0.235 0.04 260);
+    --popover-foreground: oklch(0.95 0.01 260);
+    --primary: oklch(0.82 0.095 255);
+    --primary-foreground: oklch(0.18 0.05 260);
+    --navy: oklch(0.3 0.11 260);
+    --navy-foreground: oklch(1 0 0);
+    --secondary: oklch(0.31 0.05 260);
+    --secondary-foreground: oklch(0.95 0.01 260);
+    --muted: oklch(0.31 0.05 260);
+    --muted-foreground: oklch(0.82 0.03 260);
+    --accent: oklch(0.31 0.05 260);
+    --accent-foreground: oklch(0.95 0.01 260);
+    --gold-foreground: oklch(0.25 0.1 260);
+    --gold-soft: oklch(0.27 0.045 92);
+    --destructive: oklch(0.78 0.13 25);
+    --destructive-foreground: oklch(0.18 0.04 260);
+    --border: oklch(0.38 0.045 260);
+    --input: oklch(0.65 0.04 260);
+    --ring: oklch(0.82 0.095 255);
+    --overlay: oklch(0.1 0.03 260 / 85%);
+    --shadow-card: 0 1px 2px oklch(0.1 0.02 260);
+    --chart-1: oklch(0.82 0.095 255);
+    --sidebar: oklch(0.235 0.04 260);
+    --sidebar-foreground: oklch(0.95 0.01 260);
+    --sidebar-primary: oklch(0.82 0.095 255);
+    --sidebar-primary-foreground: oklch(0.18 0.05 260);
+    --sidebar-accent: oklch(0.31 0.05 260);
+    --sidebar-accent-foreground: oklch(0.95 0.01 260);
+    --sidebar-border: oklch(0.38 0.045 260);
+    --sidebar-ring: oklch(0.82 0.095 255);
+  }
+}
+
+@media (prefers-color-scheme: dark) and (prefers-contrast: more) {
+  :root {
+    --background: oklch(0.12 0.02 260);
+    --foreground: oklch(1 0 0);
+    --card-foreground: oklch(1 0 0);
+    --muted-foreground: oklch(0.93 0.01 260);
+    --primary: oklch(0.9 0.06 255);
+    --navy: oklch(0.25 0.1 260);
+    --border: oklch(0.8 0.02 260);
+    --shadow-card: 0 0 0 2px oklch(0.8 0.02 260);
+  }
+}
+
+@media (prefers-color-scheme: dark) and (prefers-reduced-transparency: reduce) {
+  :root {
+    --overlay: oklch(0.1 0.03 260);
   }
 }
 
@@ -225,6 +254,11 @@
   :focus-visible {
     outline: 3px solid var(--color-primary);
     outline-offset: 3px;
+  }
+
+  /* Headlines inside a navy bar or navy card take the bar's text colour, not royal blue. */
+  .on-navy :is(h1, h2, h3) {
+    color: inherit;
   }
 
   .on-navy :focus-visible {

@@ -51,8 +51,8 @@ function SetupPage() {
           return (
             <li key={step.id}>
               <label
-                className={`grid cursor-pointer grid-cols-[auto_minmax(0,1fr)] gap-4 rounded-2xl border-2 bg-card p-5 shadow-card ${
-                  checked ? "border-primary" : "border-transparent"
+                className={`grid cursor-pointer grid-cols-[auto_minmax(0,1fr)] gap-4 rounded-3xl border-2 bg-card p-5 shadow-card ${
+                  checked ? "border-primary bg-secondary" : "border-border"
                 }`}
               >
                 <input

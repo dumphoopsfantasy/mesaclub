@@ -86,7 +86,7 @@ function Index() {
         <p className="flex flex-wrap items-center justify-center gap-2 text-base font-semibold min-[360px]:text-lg">
           <DemoPill /> {h.madeUp}
         </p>
-        <div role="status" className="mt-4">
+        <div role="status" className="mt-3">
           <span
             aria-hidden="true"
             className="mx-auto flex size-11 items-center justify-center rounded-full bg-gold text-gold-foreground ring-4 ring-navy-foreground/20"
@@ -101,7 +101,7 @@ function Index() {
           </p>
         </div>
         {(status === "stale" || status === "error") && (
-          <BigButton className="mt-4" onClick={() => presenceSource.retry()}>
+          <BigButton tone="gold" className="mt-5" onClick={() => presenceSource.retry()}>
             {h.retry}
           </BigButton>
         )}
@@ -127,7 +127,7 @@ function Index() {
                       status === "ok" ? "whitespace-nowrap" : ""
                     }`}
                   >
-                    <span aria-hidden="true" className="size-3 shrink-0 rounded-full bg-primary" />
+                    <span aria-hidden="true" className="size-3 shrink-0 rounded-full bg-gold-foreground" />
                     {hereLabel}
                   </span>
                 </span>

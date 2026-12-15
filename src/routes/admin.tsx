@@ -140,7 +140,7 @@ function AdminPage() {
         {state.enrollments.map((entry) => {
           const present = state.presence.presentIds.includes(entry.participantId);
           return (
-            <li key={entry.participantId} className="rounded-2xl bg-card p-5 shadow-card">
+            <li key={entry.participantId} className="rounded-3xl border border-border bg-card p-5 shadow-card sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                 <h2 className="min-w-0 text-3xl leading-tight">{entry.rosterName}</h2>
                 <span className="rounded-full bg-gold px-3 py-0.5 text-base font-bold text-gold-foreground uppercase">

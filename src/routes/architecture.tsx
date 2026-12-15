@@ -39,7 +39,7 @@ function ArchitecturePage() {
               {index > 0 && (
                 <ArrowDown aria-hidden="true" className="mx-auto my-2 size-9 text-primary" />
               )}
-              <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-2xl bg-card p-5 shadow-card">
+              <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-3xl border border-border bg-card p-5 shadow-card">
                 <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground ring-4 ring-gold">
                   <Icon aria-hidden="true" className="size-8" />
                 </span>
@@ -55,7 +55,7 @@ function ArchitecturePage() {
         })}
       </ol>
 
-      <section className="rounded-2xl bg-navy p-5 text-navy-foreground shadow-card">
+      <section className="on-navy rounded-3xl bg-navy p-5 text-navy-foreground shadow-card sm:p-6">
         <h2 className="text-2xl text-gold">{a.phoneTitle}</h2>
         <p className="mt-3 text-lg">{a.phoneText}</p>
       </section>
